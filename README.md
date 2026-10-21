@@ -15,6 +15,46 @@ learning where to send things, made the same way as the `ddpm-animation` trainin
 every frame runs the model on the same held-out messages, so two frames differ only because
 the weights changed.
 
+## Start here
+
+New to mixture of experts? Watch three short videos (about two minutes in all, so pause as
+often as you like), check what you took away, then run one experiment.
+
+**1. Watch, in this order:**
+
+| Video | What it shows |
+| --- | --- |
+| [Why MoE](media/why_moe.mp4) (37 s) | one feed-forward network, cut into 3 experts with a router in front |
+| [How it works](media/how_it_works.mp4) (45 s) | the router's maths on one real token: probabilities, one expert, a scaled output |
+| [Load balancing](media/balancing.mp4) (45 s) | what goes wrong when nothing keeps the experts evenly used |
+
+**2. Afterwards, you should be able to explain:**
+
+- why the MoE layer holds 3 times the weights of one feed-forward network, but does about
+  the same work per token;
+- how the router picks one expert for each token, and why that expert's output is
+  multiplied by the router's probability $`p_i`$;
+- what expert collapse is, and how the load-balancing loss prevents it;
+- why none of this makes *this* small model more accurate or faster.
+
+If one of these is still unclear, the learning path below says which video and scene covers
+it, and [EXERCISES.md](EXERCISES.md) has a short exercise for each.
+
+**3. Try one experiment.** Install the project and download the data (steps 1 and 2 of
+[Running a training](#running-a-training)), then train without the load-balancing loss, on a
+seed this repository has not run:
+
+```bash
+moe-spam train --seed 5 --aux-weight 0 --no-video
+```
+
+It takes about a minute. Before it ends, predict which expert will take over layer 2, and
+why that one. [Exercise 3](EXERCISES.md#3-which-expert-takes-over) gives the choices, how to
+check, and the answer.
+
+If you would rather see the whole model before any detail, watch
+[the architecture diagram](media/model_diagram.mp4) (46 s) first.
+
 ## Learning path: MoE in 7 steps
 
 The videos below double as a short course. Each step points to the video (and scene) that
@@ -29,9 +69,7 @@ repository.
 | 4 | Expert collapse without load balancing | [Load balancing](media/balancing.mp4), scene 1; [video 3](media/training_moe_noaux.mp4) |
 | 5 | The auxiliary loss, and how routing changes with it | [Load balancing](media/balancing.mp4), scenes 2–5; [How it works](media/how_it_works.mp4), scene 7 |
 | 6 | Theoretical compute against measured latency | [Inference](media/inference.mp4) |
-| 7 | Exercises: change the experts or the balancing, predict, check | [Exercises](media/exercises.mp4) |
-
-For the whole picture first, start with [the architecture diagram](media/model_diagram.mp4).
+| 7 | Exercises: change the experts or the balancing, predict, check | [Exercises](media/exercises.mp4); hands-on: [EXERCISES.md](EXERCISES.md) |
 
 ## Videos
 
@@ -267,6 +305,9 @@ numbers, not written by hand. Try them before you watch:
 6. Slower: 3.0 ms against 1.4 ms for one message.
 
 </details>
+
+For exercises you work out or run yourself, one per step of the learning path, see
+[EXERCISES.md](EXERCISES.md).
 
 ## Results after 800 steps (default settings)
 
@@ -601,6 +642,7 @@ direction only: `data` → `model` → `analysis` → `training` → `viz` → `
 
 ```
 pyproject.toml            package metadata, dependencies, the moe-spam command, pytest and ruff
+EXERCISES.md              short exercises to do alongside the videos: predict, then check
 src/moe_spam/
   paths.py                where the data, results, checkpoints, frames and videos go
   errors.py               MoeSpamError: problems the user can fix, reported without a traceback
