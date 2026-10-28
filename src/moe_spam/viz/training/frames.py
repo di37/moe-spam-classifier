@@ -1,13 +1,28 @@
-"""The training video's frames: one per kept step, in a layout that never moves."""
+"""The training video's dashboard: one frame per kept step, in a layout that never moves.
+
+The layout sits a little lower than the frame's top, below a caption under the title, the way the
+other videos explain each scene; ``TrainingLesson`` fills that caption in.
+"""
 
 from moe_spam.viz.canvas import Canvas
 from moe_spam.viz.panels import draw_curve, draw_load, draw_shares, draw_tokens
 from moe_spam.viz.style import GRID, INK, INK_2, MUTED
 from moe_spam.viz.ternary import Ternary
-from moe_spam.viz.video import VIDEO_ENCODER, FrameWriter
+from moe_spam.viz.video import FrameWriter
 
 TITLE = "Tiny BERT + mixture of experts, learning ham vs spam"
 LOSS_LIMITS = (1e-3, 2.0)
+CAPTION_Y, CAPTION_CHARS = 0.905, 170  # where the other videos put a scene's caption
+DASHBOARD_SCALE = 0.94  # the panels' heights and positions, scaled to leave the caption room
+# The token panel keeps its full height (a three-line message and the legend need it): its top
+# moves down with the others and its bottom into the gap above the next heading.
+TOKENS_RECT = [0.46, 0.47, 0.29, 0.355]
+
+
+def _fit(rect):
+    """A dashboard rectangle, lowered and shortened to leave the caption its room."""
+    left, bottom, width, height = rect
+    return [left, bottom * DASHBOARD_SCALE, width, height * DASHBOARD_SCALE]
 
 
 def balancing_label(aux_weight):
@@ -54,53 +69,65 @@ class TrainingFrames:
         Returns:
             The number of frames.
         """
-        kept = self.history.kept
-        half_width = Ternary.view([state.cls_probs for _, _, state in kept])
         writer = FrameWriter(frame_dir)
         writer.clear()
-        title = f"{TITLE}   |   {balancing_label(self.aux_weight)}"
-        for step, n_logged, state in kept:
+        half_width = self.half_width  # one zoom for every frame, computed once
+        for index, (step, _, _) in enumerate(self.history.kept):
             with Canvas(writer.path(step)) as canvas:
-                canvas.title(title, f"step {step:,} of {self.total_steps:,}")
-                self._draw_routing(canvas, state, half_width)
-                self._draw_curves(canvas, n_logged)
-        return len(kept)
+                self.draw(canvas, index, half_width=half_width)
+        return len(self.history.kept)
 
-    @staticmethod
-    def encode(frame_dir, out_base):
-        """Turns the frames into a video and a GIF.
+    @property
+    def half_width(self):
+        """The one zoom on the routing triangle that every kept step shares."""
+        return Ternary.view([state.cls_probs for _, _, state in self.history.kept])
+
+    def draw(self, canvas, index, caption=None, chapter=None, half_width=None):
+        """Draws kept step ``index`` on ``canvas``.
 
         Args:
-            frame_dir: The folder of the frames.
-            out_base: The output path without extension: ``out_base.mp4`` and ``.gif``.
+            canvas: The frame's ``Canvas``.
+            index: Which kept step.
+            caption: The words under the title, or None.
+            chapter: The lesson chapter named before the step count, or None.
+            half_width: The triangle's zoom; computed from every kept step if not given.
         """
-        VIDEO_ENCODER.encode(frame_dir, out_base)
+        step, n_logged, state = self.history.kept[index]
+        steps = f"step {step:,} of {self.total_steps:,}"
+        canvas.title(f"{TITLE}   |   {balancing_label(self.aux_weight)}",
+                     steps if chapter is None else f"{chapter}  ·  {steps}")
+        if caption:
+            canvas.caption(0.015, CAPTION_Y, caption, CAPTION_CHARS)
+        self._draw_routing(canvas, state, self.half_width if half_width is None else half_width)
+        self._draw_curves(canvas, n_logged)
 
     def _draw_routing(self, canvas, state, half_width):
-        ax = canvas.axes([0.01, 0.06, 0.43, 0.82])
+        ax = canvas.axes(_fit([0.01, 0.06, 0.43, 0.82]))
         Ternary.draw(ax, state.cls_probs, state.is_spam, state.wrong, half_width)
         ax.set_title("Layer 2 router: where each test message's [CLS] token is sent",
                      fontsize=12, loc="center")
         zoom = "" if half_width is None else "   (zoomed in on the centre)"
-        canvas.text(0.03, 0.025, f"{int(state.wrong.sum())} of {len(state.wrong):,} test "
-                    f"messages misclassified{zoom}", fontsize=11, color=INK_2)
+        canvas.text(0.03, 0.025 * DASHBOARD_SCALE, f"{int(state.wrong.sum())} of "
+                    f"{len(state.wrong):,} test messages misclassified{zoom}", fontsize=11,
+                    color=INK_2)
 
-        ax = canvas.axes([0.46, 0.55, 0.29, 0.33])
+        ax = canvas.axes(TOKENS_RECT)
         draw_tokens(ax, state.examples)
         ax.set_title("Layer 1: the expert that processes each token", fontsize=12)
 
-        canvas.text(0.46, 0.455, "Layer 1: where each kind of token goes", fontsize=12,
-                    color=INK)
-        canvas.text(0.46, 0.43, "share of each group's test tokens sent to each expert",
-                    fontsize=10, color=INK_2)
-        ax = canvas.axes([0.575, 0.04, 0.17, 0.32])
+        canvas.text(0.46, 0.455 * DASHBOARD_SCALE, "Layer 1: where each kind of token goes",
+                    fontsize=12, color=INK)
+        canvas.text(0.46, 0.43 * DASHBOARD_SCALE,
+                    "share of each group's test tokens sent to each expert", fontsize=10,
+                    color=INK_2)
+        ax = canvas.axes(_fit([0.575, 0.04, 0.17, 0.32]))
         draw_shares(ax, state.group_shares, self.group_labels)
 
     def _draw_curves(self, canvas, n):
         """The history up to the n-th logged step, on axes that span the whole run."""
         history = self.history
         steps = history.steps[:n]
-        ax = canvas.axes([0.79, 0.66, 0.195, 0.22])
+        ax = canvas.axes(_fit([0.79, 0.66, 0.195, 0.22]))
         for (name, values), color in zip(history.losses.items(), (MUTED, INK), strict=False):
             draw_curve(ax, steps, values[:n], color, name)
         ax.set_yscale("log")
@@ -108,7 +135,7 @@ class TrainingFrames:
         ax.set_title("Loss (binary cross-entropy)")
         self._finish_curve_axes(ax)
 
-        ax = canvas.axes([0.79, 0.36, 0.195, 0.22])
+        ax = canvas.axes(_fit([0.79, 0.36, 0.195, 0.22]))
         for (name, values), color in zip(history.errors.items(), (INK, MUTED), strict=False):
             draw_curve(ax, steps, values[:n], color, name)
         ax.set_yscale("symlog", linthresh=1)
@@ -117,7 +144,7 @@ class TrainingFrames:
         self._finish_curve_axes(ax)
 
         for layer, bottom in enumerate((0.175, 0.06)):
-            ax = canvas.axes([0.79, bottom, 0.195, 0.085])
+            ax = canvas.axes(_fit([0.79, bottom, 0.195, 0.085]))
             draw_load(ax, steps, [load[layer] for load in history.loads[:n]], self.total_steps)
             ax.set_ylabel(f"layer {layer + 1}", rotation=0, ha="right", va="center")
             if layer == 0:

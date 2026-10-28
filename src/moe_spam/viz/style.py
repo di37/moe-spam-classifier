@@ -23,8 +23,13 @@ CHAR_EM = 0.602            # advance width of one DejaVu Sans Mono character, in
 LINE_EM = 2.0              # height of one line of token boxes, in ems
 MATH_FONT = "cm"           # equations ($...$) in Computer Modern, LaTeX's own font
 
-DPI = 100
-FIGURE_PX = (1600, 900)
+# Every layout is drawn on a 16 x 9 inch canvas; 160 dpi makes that 2560 x 1440, so a frame is the
+# same picture as before, only sharper.
+DPI = 160
+FIGURE_PX = (2560, 1440)
+FOOTER = "IR · Isham Rashik · AI Engineer · Making AI simplified for all"
+SOURCE_NOTE = "Data: SMS Spam Collection (Almeida, Gómez Hidalgo & Yamakami, UCI ML Repository)"
+FOOTER_SIZE = 10
 STYLE = {
     "font.size": 10,
     "axes.edgecolor": AXIS,

@@ -8,12 +8,14 @@ import textwrap
 from dataclasses import dataclass
 
 from moe_spam.model.bert import N_EXPERTS
-from moe_spam.viz.canvas import Canvas
+from moe_spam.viz.canvas import FOOTER_BAND, Canvas
 from moe_spam.viz.panels import layout_tokens
 from moe_spam.viz.style import CHAR_EM, LINE_EM
 
 FONT = 12
-DETAIL_RECT = [0.33, 0.03, 0.655, 0.75]  # the detail panel, in figure coordinates
+# The detail panel, in layout coordinates: from the footer strip's edge up to 78% of the frame, the
+# same 0.03-0.78 of the frame (and so the same lines of text) it had before the footer.
+DETAIL_RECT = [0.33, 0.0, 0.655, 0.75 / (1 - FOOTER_BAND)]
 ROW_GAP = 2            # characters between token boxes
 ROW_STEP = 3.0         # lines from one token row to the next, with room underneath
 BIN_ROW_STEP = 1.5     # lines between token rows inside an expert's box

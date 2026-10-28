@@ -4,18 +4,18 @@ import time
 from dataclasses import fields
 
 from moe_spam.analysis.benchmark import Benchmark, saved_timings
-from moe_spam.cli.common import Command, float_at_least, positive_int
+from moe_spam.cli.common import Command, add_fps_option, float_at_least, positive_int
 from moe_spam.data.dataset import SpamData
 from moe_spam.paths import PATHS
 from moe_spam.records import RecordStore
 from moe_spam.training.baselines import RECORD, RECORD_KEY, BagOfWordsBaseline, results_table
 from moe_spam.training.config import TrainingConfig
 from moe_spam.training.trainer import RECORD_PREFIX, Trainer
-from moe_spam.viz.training.frames import TrainingFrames
+from moe_spam.viz.training.lesson import TrainingLesson
 
 
 class TrainCommand(Command):
-    """``moe-spam train``: train a model and make its training video."""
+    """``moe-spam train``: train a model and make its training video, told as a lesson."""
 
     name = "train"
     help = "train the classifier and make its training video"
@@ -40,6 +40,7 @@ class TrainCommand(Command):
                             help="seed for weights and batches")
         parser.add_argument("--no-video", action="store_true",
                             help="only train and write the run record; no frames or video")
+        add_fps_option(parser)
 
     @staticmethod
     def config(args, parser):
@@ -51,7 +52,7 @@ class TrainCommand(Command):
             parser.error(str(err))
 
     def run(self, args, parser):
-        """Trains; then, unless ``--no-video``, draws the frames and encodes the video.
+        """Trains; then, unless ``--no-video``, draws the lesson's frames and encodes the video.
 
         Returns:
             The trained model's final metrics.
@@ -61,11 +62,13 @@ class TrainCommand(Command):
         if run.config.no_video:
             return run.final_metrics
         frame_dir = paths.frame_dir(run.name)
-        frames = TrainingFrames.of(run)
-        drawing = _timed(lambda: frames.render(frame_dir))
-        encoding = _timed(lambda: frames.encode(frame_dir, paths.video(run.name)))
-        total = run.timings["total"] + drawing + encoding
-        run.with_timings(drawing_frames=drawing, video_encoding=encoding,
+        start = time.perf_counter()
+        lesson = TrainingLesson.of(run, paths, fps=args.fps)  # loads the model, picks the message
+        preparing = time.perf_counter() - start
+        drawing = _timed(lambda: lesson.render(frame_dir))
+        encoding = _timed(lambda: lesson.encode(frame_dir, paths.video(run.name)))
+        total = run.timings["total"] + preparing + drawing + encoding
+        run.with_timings(preparing_video=preparing, drawing_frames=drawing, video_encoding=encoding,
                          total=total).write_record(store)
         return run.final_metrics
 

@@ -83,10 +83,11 @@ def test_first_examples_are_short_known_messages_and_a_spam_with_a_number(synthe
         finder.first([m for m in messages if not m.is_spam])
 
 
-def test_train_command_writes_frames_video_checkpoint_and_record(tiny_project):
-    final = run(["train", "--steps", "16", "--frame-every", "8"])
-    assert sorted(os.listdir("frames/training_moe_steps16")) == [
-        "0000000.jpg", "0000008.jpg", "0000016.jpg"]
+def test_train_command_writes_the_lesson_video_checkpoint_and_record(tiny_project):
+    final = run(["train", "--steps", "16", "--frame-every", "8", "--fps", "2"])
+    # title, data, start, training, final, prediction, takeaway
+    seconds = 5 + 7 + 5 + 24 + 6 + 10 + 6
+    assert len(os.listdir("frames/training_moe_steps16")) == seconds * 2
     assert os.path.getsize("media/training_moe_steps16.mp4") > 0
     assert os.path.getsize("media/training_moe_steps16.gif") > 0
     store = RecordStore()
@@ -95,7 +96,8 @@ def test_train_command_writes_frames_video_checkpoint_and_record(tiny_project):
     assert record["frames"] == 3
     assert record["args"]["steps"] == 16
     assert {"accuracy", "spam F1", "errors", "layer 1 load", "train BCE"} <= set(final)
-    assert {"drawing_frames", "video_encoding", "total"} <= set(record["wall_clock_s"])
+    timings = set(record["wall_clock_s"])
+    assert {"preparing_video", "drawing_frames", "video_encoding", "total"} <= timings
     assert Checkpoint.load("checkpoints/moe_steps16.pt").model.config.n_experts == 3
     rows = store.read_csv("training_moe_steps16")
     assert [r["step"] for r in rows] == ["0", "8", "16"]

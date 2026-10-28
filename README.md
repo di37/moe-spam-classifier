@@ -73,6 +73,10 @@ repository.
 
 ## Videos
 
+Every video is an H.264 MP4 at 2560×1440 and 30 frames per second (with a smaller GIF beside it),
+and works with the sound off: each scene's caption says what is changing and why. A footer on
+every frame carries the author line and the dataset credit.
+
 ### 1. How the model reads a message
 
 ![How the spam classifier reads a message](media/architecture.gif)
@@ -111,9 +115,14 @@ goes, preferring ones with little punctuation.
 
 [Full video (MP4)](media/training_moe.mp4)
 
-Step 0 is the untrained model; then one frame every 5 training steps. The title says whether
-the run uses the load-balancing loss: this one does, with weight 0.01 (the default). Each frame
-shows:
+A lesson of about a minute: **title → the data → before training → training → final model →
+a prediction on an unseen test message → takeaway**. The training chapter shows every kept step
+(step 0, the untrained model, then one every 5 training steps), each held for a few frames;
+nothing between two kept steps is drawn, so nothing is invented. Its captions quote the run's own
+numbers at both ends of each quarter of the training, and the takeaway's words ("share the
+work", "leans on one expert") follow the final shares, not the setting. The title says whether
+the run uses the load-balancing loss: this one does, with weight 0.01 (the default). Each
+dashboard frame shows:
 
 - **Left: where each message goes in layer 2.** One point per test message (1,027 of them;
   hollow circles are ham, filled triangles spam, red crosses the ones the model gets wrong).
@@ -142,8 +151,8 @@ shows:
 
 [Full video (MP4)](media/training_moe_noaux.mp4)
 
-The same model, data and seed, with the load-balancing loss switched off (`--aux-weight 0`);
-the title of every frame says so. The router becomes far more sure of itself, and layer 2 piles most tokens onto one expert
+The same lesson, model, data and seed, with the load-balancing loss switched off
+(`--aux-weight 0`); the title of every frame says so. The router becomes far more sure of itself, and layer 2 piles most tokens onto one expert
 (bottom right).
 
 ### 4. How a mixture of experts speeds up inference
@@ -510,8 +519,9 @@ moe-spam exercises-video                # video 8: needs the sweep runs below
 moe-spam benchmark                      # only the layer timings, into results/
 ```
 
-A run with a video takes about 100 seconds on an Apple M4 Max: about 60 s training and
-evaluating, 30 s drawing 161 frames, 5 s encoding. It prints progress, saves the model to
+A run with a video takes about 170 seconds on an Apple M4 Max: about 65 s training and
+evaluating, 55 s drawing the lesson (161 dashboard frames and its other chapters), 45-50 s
+encoding its 1,950 frames at 2560×1440. It prints progress, saves the model to
 `checkpoints/<run>.pt`, the history and final numbers to `results/training_<run>.{csv,json}`,
 the frames to `frames/training_<run>/` and the video to `media/training_<run>.{mp4,gif}`.
 The run name is `moe`, `moe_noaux` or `dense`, followed by every setting that differs from
@@ -557,7 +567,7 @@ python -m pytest --cov     # tests and coverage
 ruff check .               # style, imports and Google-style docstrings
 ```
 
-About 190 tests, in about 40 seconds. Among other things they check that:
+About 270 tests, in about 70 seconds. Among other things they check that:
 
 - An MoE layer with one expert is exactly the dense FFN.
 - The sparse dispatch matches a dense "sum over all experts" reference.
@@ -672,7 +682,7 @@ src/moe_spam/
     baselines.py          bag-of-words logistic regression and the results table
     runs.py               finished runs read back: final numbers and history
   viz/
-    style.py, canvas.py   colors, fonts and the 1600x900 figure every frame is drawn on
+    style.py, canvas.py   colors, fonts and the 2560x1440 figure every frame is drawn on, with its footer
     video.py              Video: the base class that times, draws and encodes a scripted video
     encoder.py            frames -> MP4 + GIF
     ternary.py            the routing triangle

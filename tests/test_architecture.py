@@ -181,3 +181,20 @@ def test_render_needs_two_layers_of_three_experts(tmp_path, sizes):
     with pytest.raises(ValueError, match="2 layers of 3 experts"):
         video.render(tmp_path / "frames")
     assert (tmp_path / "frames" / "0000000.jpg").exists()  # checked before clearing
+
+
+def test_the_detail_panel_fits_a_two_line_message_with_two_token_rows_with_room_to_spare():
+    """The common message: two lines of text, two rows of tokens, then the classifier step."""
+    from moe_spam.viz.architecture.layout import CLASSIFIER_ROOM, PanelGrid
+    from moe_spam.viz.panels import layout_tokens
+
+    width, height = PanelGrid.size()
+    words = ["[CLS]"] + ["token"] * 40
+    while layout_tokens(words, int(width) - 2, gap=2)[-1][0] > 1:  # down to two rows of tokens
+        words.pop()
+    text = " ".join(words[1:])
+    experts = [i % 3 for i in range(len(words))]  # spread over the experts, as real messages are
+    layout = TokenLayout.build(text, words, [experts, experts], width, height)
+    rows = {y for _, y in layout.home}
+    assert len(layout.text_lines) == 2 and len(rows) == 2
+    assert height - (layout.below + CLASSIFIER_ROOM) >= 0.5

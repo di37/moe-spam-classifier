@@ -66,10 +66,11 @@
     "training": 0
   },
   "wall_clock_s": {
-    "data_preparation": 0.08950000000186265,
-    "drawing_frames": 34.28494254202815,
-    "total": 103.36446870904183,
-    "training_and_evaluation": 63.91676620900398,
-    "video_encoding": 4.87819237500662
+    "data_preparation": 0.09340508398599923,
+    "drawing_frames": 55.94065533392131,
+    "preparing_video": 0.17285824997816235,
+    "total": 171.0441905008629,
+    "training_and_evaluation": 65.48708262504078,
+    "video_encoding": 49.14384870789945
   }
 }

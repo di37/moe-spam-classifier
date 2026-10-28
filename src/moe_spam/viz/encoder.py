@@ -11,7 +11,7 @@ from PIL import Image
 
 from moe_spam.errors import MoeSpamError
 
-FPS = 15  # frames per second of every video
+FPS = 30  # frames per second of every video
 FRAME_EXTENSIONS = (".jpg", ".jpeg", ".png")
 
 
@@ -29,7 +29,7 @@ class VideoEncoder:
     fps: int = FPS
     hold_last: float = 2.0
     gif_width: int = 560
-    gif_every: int = 3
+    gif_every: int = 4  # 7.5 frames per second in the GIF, at the default fps
 
     def __post_init__(self):
         """Checks the settings.

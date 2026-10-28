@@ -16,6 +16,7 @@ from moe_spam.data.vocab import Vocab
 from moe_spam.errors import MoeSpamError
 from moe_spam.model.checkpoint import Checkpoint
 from moe_spam.records import RecordStore
+from moe_spam.viz.video import GIF_FPS
 
 MOE = "checkpoints/moe_steps2.pt"
 
@@ -237,3 +238,15 @@ def test_encode_video_turns_frames_into_a_video(tmp_path):
     main(["encode-video", str(folder), str(tmp_path / "out"), "--fps", "2", "--gif-every", "1"])
     assert (tmp_path / "out.mp4").stat().st_size > 0
     assert (tmp_path / "out.gif").stat().st_size > 0
+
+
+@pytest.mark.parametrize("fps", [15, 30])
+def test_encode_video_keeps_the_gif_at_its_pace_whatever_the_fps(tmp_path, fps):
+    folder = tmp_path / "frames"
+    folder.mkdir()
+    for i in range(9):
+        Image.fromarray(np.full((45, 81, 3), 25 * i, dtype=np.uint8)).save(folder / f"{i}.jpg")
+    main(["encode-video", str(folder), str(tmp_path / "out"), "--fps", str(fps)])
+    with Image.open(tmp_path / "out.gif") as gif:
+        # 7.5 frames per second; GIFs store durations in hundredths of a second
+        assert gif.info["duration"] == pytest.approx(1000 / GIF_FPS, abs=10)

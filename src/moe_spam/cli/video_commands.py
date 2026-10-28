@@ -26,6 +26,7 @@ from moe_spam.viz.encoder import VideoEncoder
 from moe_spam.viz.how_it_works.video import HowItWorksVideo
 from moe_spam.viz.inference.video import MODEL_NAMES, InferenceVideo
 from moe_spam.viz.model_diagram.video import ModelDiagramVideo
+from moe_spam.viz.video import GIF_FPS
 
 
 class ArchitectureVideoCommand(Command):
@@ -158,10 +159,12 @@ class EncodeVideoCommand(Command):
         parser.add_argument("frames", help="folder of frames named <number>.jpg")
         parser.add_argument("out", help="output path without extension")
         add_fps_option(parser, defaults.fps)
-        parser.add_argument("--gif-every", type=int, default=defaults.gif_every,
-                            choices=range(1, 31), metavar="N",
-                            help="keep every N-th frame in the GIF")
+        parser.add_argument("--gif-every", type=int, default=None, choices=range(1, 31),
+                            metavar="N",
+                            help=f"keep every N-th frame in the GIF (default: {GIF_FPS:g} frames "
+                                 f"per second, whatever --fps is)")
 
     def run(self, args, parser):
         """Encodes the frames."""
-        VideoEncoder(fps=args.fps, gif_every=args.gif_every).encode(args.frames, args.out)
+        gif_every = args.gif_every or max(1, round(args.fps / GIF_FPS))
+        VideoEncoder(fps=args.fps, gif_every=gif_every).encode(args.frames, args.out)

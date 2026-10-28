@@ -10,8 +10,8 @@ from moe_spam.paths import PATHS
 from moe_spam.viz.canvas import Canvas
 from moe_spam.viz.encoder import FPS, FRAME_EXTENSIONS, VideoEncoder
 
-# The project's videos: wide enough GIFs to read the token panels, every 2nd frame.
-VIDEO_ENCODER = VideoEncoder(fps=FPS, gif_width=800, gif_every=2)
+GIF_FPS = 7.5  # the GIFs keep every few frames: wide enough to read the token panels, and small
+VIDEO_ENCODER = VideoEncoder(fps=FPS, gif_width=800, gif_every=round(FPS / GIF_FPS))
 
 
 def ease(t):
@@ -158,5 +158,6 @@ class Video(ABC):
             frame_dir: Where the frames are; ``frames/<name>/`` by default.
             out_base: The output path without extension; ``media/<name>`` by default.
         """
-        dataclasses.replace(VIDEO_ENCODER, fps=self.fps).encode(
+        gif_every = max(1, round(self.fps / GIF_FPS))  # the GIF's pace, whatever the video's fps
+        dataclasses.replace(VIDEO_ENCODER, fps=self.fps, gif_every=gif_every).encode(
             frame_dir or self.paths.frame_dir(self.name), out_base or self.paths.video(self.name))

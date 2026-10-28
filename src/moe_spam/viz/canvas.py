@@ -1,11 +1,30 @@
-"""One frame: a styled figure that is saved and closed when its ``with`` block ends."""
+"""One frame: a styled figure that is saved and closed when its ``with`` block ends.
+
+Every frame carries the footer and the data credit in a thin strip along its bottom edge. Layouts
+are written in figure fractions of the whole frame; the canvas maps them into the space above the
+strip as they are drawn, so text is placed where its layout measured it and never overlaps the
+footer.
+"""
 
 import textwrap
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 
-from moe_spam.viz.style import DPI, FIGURE_PX, INK, INK_2, STYLE
+from moe_spam.viz.style import (
+    DPI,
+    FIGURE_PX,
+    FOOTER,
+    FOOTER_SIZE,
+    INK,
+    INK_2,
+    MUTED,
+    SOURCE_NOTE,
+    STYLE,
+)
+
+FOOTER_BAND = 0.03  # share of the frame's height kept for the footer
+FOOTER_MARGIN = 0.015  # left and right edge of the footer texts
 
 
 class Canvas:
@@ -30,6 +49,10 @@ class Canvas:
         self._style = plt.rc_context(STYLE)
         self._style.__enter__()
         self.figure = plt.figure(figsize=(FIGURE_PX[0] / DPI, FIGURE_PX[1] / DPI), dpi=DPI)
+        credits = ((FOOTER_MARGIN, FOOTER, "left"), (1 - FOOTER_MARGIN, SOURCE_NOTE, "right"))
+        for x, text, align in credits:
+            self.figure.text(x, FOOTER_BAND / 2, text, fontsize=FOOTER_SIZE, color=MUTED, ha=align,
+                             va="center")
         return self
 
     def __exit__(self, exc_type, exc, traceback):
@@ -42,12 +65,14 @@ class Canvas:
             self._style.__exit__(exc_type, exc, traceback)
 
     def axes(self, rect):
-        """Returns new axes at ``rect`` = ``[left, bottom, width, height]`` (figure fractions)."""
-        return self.figure.add_axes(rect)
+        """Returns new axes at ``rect`` = ``[left, bottom, width, height]`` (layout fractions)."""
+        left, bottom, width, height = rect
+        return self.figure.add_axes([left, _above_footer(bottom), width,
+                                     height * (1 - FOOTER_BAND)])
 
     def text(self, x, y, text, **style):
-        """Writes ``text`` at figure coordinates ``(x, y)``."""
-        return self.figure.text(x, y, text, **style)
+        """Writes ``text`` at layout coordinates ``(x, y)``."""
+        return self.figure.text(x, _above_footer(y), text, **style)
 
     def title(self, title, right=None, **style):
         """Writes the frame's title at the top left and, if given, a note at the top right.
@@ -72,3 +97,8 @@ class Canvas:
         """
         self.text(x, y, "\n".join(textwrap.wrap(text, chars)), fontsize=12, color=INK_2,
                   va="top", **style)
+
+
+def _above_footer(y):
+    """Maps a layout height (0 = bottom of the frame, 1 = top) into the space above the footer."""
+    return FOOTER_BAND + y * (1 - FOOTER_BAND)
