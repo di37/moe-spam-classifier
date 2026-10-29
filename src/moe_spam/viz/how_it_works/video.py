@@ -8,6 +8,7 @@ the load-balancing loss measured over the test set.
 
 from moe_spam.model.bert import N_EXPERTS, N_LAYERS
 from moe_spam.paths import PATHS
+from moe_spam.viz.canvas import CAPTION_X, CAPTION_Y
 from moe_spam.viz.how_it_works.flowchart import PIECES, Flowchart
 from moe_spam.viz.how_it_works.router_panels import (
     LEFT,
@@ -47,6 +48,14 @@ ROUTING_SCENES = {"softmax": (ROUTING, 0, ("router",)),
                   "balance": (BALANCING, 0, ("router", "experts"))}
 
 
+def check_inputs(trace, step, balance):
+    """Raises ``ValueError`` unless the inputs come from two layers of three experts."""
+    if (len(trace.experts) != N_LAYERS or trace.n_experts != N_EXPERTS
+            or len(balance) != N_LAYERS or len(step.probs) != N_EXPERTS):
+        raise ValueError(f"the how-it-works video needs a model with {N_LAYERS} layers of "
+                         f"{N_EXPERTS} experts")
+
+
 class HowItWorksVideo(Video):
     """The diagram and the routing equations, with a trained model's numbers.
 
@@ -69,10 +78,7 @@ class HowItWorksVideo(Video):
 
     def check(self):
         """Raises ``ValueError`` unless the model has two layers of three experts."""
-        if (len(self.trace.experts) != N_LAYERS or self.trace.n_experts != N_EXPERTS
-                or len(self.balance) != N_LAYERS or len(self.step.probs) != N_EXPERTS):
-            raise ValueError(f"the how-it-works video needs a model with {N_LAYERS} layers of "
-                             f"{N_EXPERTS} experts")
+        check_inputs(self.trace, self.step, self.balance)
 
     def segments(self):
         """Returns one segment: the scenes, with their captions as context."""
@@ -82,7 +88,7 @@ class HowItWorksVideo(Video):
         """Draws one frame: the diagram on top, the scene's detail underneath."""
         scene = beat.step
         canvas.title(TITLE, SCENE_TITLES[scene], **MATH)
-        canvas.caption(0.015, 0.905, context[scene], CAPTION_CHARS, **MATH)
+        canvas.caption(CAPTION_X, CAPTION_Y, context[scene], CAPTION_CHARS, **MATH)
         flow, detail = canvas.axes(FLOW_RECT), canvas.axes(DETAIL_RECT)
         setup(detail)
         if scene == "build":

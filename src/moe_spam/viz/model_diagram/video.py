@@ -10,6 +10,7 @@ import numpy as np
 
 from moe_spam.model.bert import N_EXPERTS, N_LAYERS
 from moe_spam.paths import PATHS
+from moe_spam.viz.canvas import CAPTION_X, CAPTION_Y
 from moe_spam.viz.model_diagram.cls_log import draw_cls_log
 from moe_spam.viz.model_diagram.script import (
     BEATS,
@@ -81,7 +82,7 @@ class ModelDiagramVideo(Video):
         """Draws one frame: the stack on the left, the zoomed-in parts on the right."""
         scene = beat.step
         canvas.title(title(self.facts), SCENE_TITLES[scene])
-        canvas.caption(0.015, 0.905, context[scene], CAPTION_CHARS)
+        canvas.caption(CAPTION_X, CAPTION_Y, context[scene], CAPTION_CHARS)
         ax = canvas.axes([0, 0, 1, 1])
         ax.set_xlim(0, WIDTH)
         ax.set_ylim(0, HEIGHT)
@@ -115,7 +116,7 @@ class ModelDiagramVideo(Video):
         if near is None:
             draw_pulse(ax, x, y, "[CLS]", radius=DOT_R, fontsize=10, lift=1.9,
                        side="left" if abs(x - CX) < 0.5 else "above")
-        reach = [_nth(names, *LOG_STEPS[row.key]) for row in self.rows]
+        reach = [nth(names, *LOG_STEPS[row.key]) for row in self.rows]
         shown = sum(min(1.0, max(0.0, (at - k + LOG_FADE) / LOG_FADE)) for k in reach)
         current = next((row.key for row, k in zip(self.rows[::-1], reach[::-1], strict=True)
                         if at >= k - LOG_FADE), None)
@@ -150,6 +151,6 @@ class ModelDiagramVideo(Video):
             draw_savings(ax, heading, bullets, t * len(bullets) * 1.15, ease(t / 0.15))
 
 
-def _nth(names, name, n):
+def nth(names, name, n):
     """Returns the index of the ``n``-th (from 1) ``name`` in ``names``."""
     return [k for k, other in enumerate(names) if other == name][n - 1]

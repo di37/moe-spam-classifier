@@ -1,5 +1,7 @@
 """The learning-path videos: ``why-moe-video``, ``balancing-video`` and ``exercises-video``.
 
+``why-moe-manim`` draws the first of them with Manim.
+
 Each gathers its numbers from the trained models and the saved run records, then draws.
 """
 
@@ -8,6 +10,7 @@ from moe_spam.analysis.examples import ExampleFinder
 from moe_spam.analysis.model_facts import ModelFacts
 from moe_spam.cli.common import (
     Command,
+    ManimCommand,
     add_fps_option,
     add_video_options,
     finish,
@@ -71,12 +74,24 @@ class WhyMoeVideoCommand(Command):
 
     def run(self, args, parser):
         """Gathers the numbers, then draws and encodes the video."""
+        finish(WhyMoeVideo(*self.inputs(args), fps=args.fps), args)
+
+    def inputs(self, args):
+        """Returns the video's ``(story,)``, and says what the runs scored."""
         checkpoint = Checkpoint.load(args.checkpoint).require(n_layers=N_LAYERS,
                                                               n_experts=N_EXPERTS)
         story = why_moe_story(checkpoint, SpamData.prepare())
         print("results: " + ", ".join(f"{name} {errors} mistakes"
                                       for name, errors, _ in story.results))
-        finish(WhyMoeVideo(story, fps=args.fps), args)
+        return (story,)
+
+
+class WhyMoeManimCommand(ManimCommand, WhyMoeVideoCommand):
+    """``moe-spam why-moe-manim``: the why-MoE video, drawn with Manim."""
+
+    name = "why-moe-manim"
+    help = 'draw the why-MoE video with Manim (needs: pip install -e ".[manim]")'
+    manim_video = ("moe_spam.viz.why_moe_manim.video", "WhyMoeManimVideo")
 
 
 def balancing_story(seeds=5, store=None):

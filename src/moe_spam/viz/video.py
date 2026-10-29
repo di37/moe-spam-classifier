@@ -158,6 +158,14 @@ class Video(ABC):
             frame_dir: Where the frames are; ``frames/<name>/`` by default.
             out_base: The output path without extension; ``media/<name>`` by default.
         """
-        gif_every = max(1, round(self.fps / GIF_FPS))  # the GIF's pace, whatever the video's fps
-        dataclasses.replace(VIDEO_ENCODER, fps=self.fps, gif_every=gif_every).encode(
-            frame_dir or self.paths.frame_dir(self.name), out_base or self.paths.video(self.name))
+        encode_frames(self.fps, frame_dir or self.paths.frame_dir(self.name),
+                      out_base or self.paths.video(self.name))
+
+
+def encode_frames(fps, frame_dir, out_base):
+    """Encodes the frames in ``frame_dir`` as ``out_base.mp4`` and ``.gif``, at ``fps``.
+
+    The GIF keeps its pace (``GIF_FPS``) whatever the video's fps.
+    """
+    gif_every = max(1, round(fps / GIF_FPS))
+    dataclasses.replace(VIDEO_ENCODER, fps=fps, gif_every=gif_every).encode(frame_dir, out_base)

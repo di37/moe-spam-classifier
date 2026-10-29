@@ -7,6 +7,7 @@ from the test runs of each model.
 
 from moe_spam.model.bert import N_EXPERTS
 from moe_spam.paths import PATHS
+from moe_spam.viz.canvas import CAPTION_X, CAPTION_Y
 from moe_spam.viz.panels import draw_shares
 from moe_spam.viz.style import INK
 from moe_spam.viz.video import FPS, Video, ease
@@ -53,7 +54,7 @@ class WhyMoeVideo(Video):
         """Draws one frame: the block on the left, the scene's numbers on the right."""
         scene, story = beat.step, self.story
         canvas.title(TITLE, SCENE_TITLES[scene])
-        canvas.caption(0.015, 0.905, context[scene], CAPTION_CHARS)
+        canvas.caption(CAPTION_X, CAPTION_Y, context[scene], CAPTION_CHARS)
         ax = canvas.axes([0, 0, 1, 1])
         ax.set_xlim(0, 160)
         ax.set_ylim(0, 90)

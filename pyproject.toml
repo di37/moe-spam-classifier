@@ -12,6 +12,7 @@ dependencies = ["torch>=2.6", "numpy", "matplotlib>=3.6", "pillow", "imageio-ffm
 
 [project.optional-dependencies]
 dev = ["pytest", "pytest-cov", "ruff"]
+manim = ["manim>=0.22,<0.23"]  # the *-manim videos; their stage drives Manim's Scene directly
 
 [project.scripts]
 moe-spam = "moe_spam.cli.main:main"

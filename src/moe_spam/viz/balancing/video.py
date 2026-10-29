@@ -15,6 +15,7 @@ from moe_spam.viz.balancing.script import (
     captions,
     revealed,
 )
+from moe_spam.viz.canvas import CAPTION_X, CAPTION_Y
 from moe_spam.viz.panels import draw_load
 from moe_spam.viz.style import AXIS, INK, INK_2, MATH_FONT, MUTED
 from moe_spam.viz.video import FPS, Video, ease
@@ -46,7 +47,7 @@ class BalancingVideo(Video):
         """Draws one frame of the scene ``beat`` at progress ``t``."""
         scene = beat.step
         canvas.title(TITLE, SCENE_TITLES[scene])
-        canvas.caption(0.015, 0.905, context[scene], CAPTION_CHARS, **MATH)
+        canvas.caption(CAPTION_X, CAPTION_Y, context[scene], CAPTION_CHARS, **MATH)
         getattr(self, f"_{scene}")(canvas, t)
 
     def _collapse(self, canvas, t):

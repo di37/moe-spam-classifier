@@ -1,10 +1,12 @@
 """Argument types and options shared by the ``moe-spam`` commands."""
 
 import argparse
+import importlib
 import math
 from abc import ABC, abstractmethod
 
 from moe_spam.analysis.examples import ExampleFinder
+from moe_spam.errors import MoeSpamError
 from moe_spam.viz.architecture.layout import PanelGrid, fits_on_screen
 from moe_spam.viz.encoder import FPS
 
@@ -97,3 +99,33 @@ def finish(video, args):
     print(f"drew {video.render()} frames")
     if not args.no_video:
         video.encode()
+
+
+def manim_video(module, name):
+    """Returns the Manim video class ``name`` from ``module``, once Manim is known to be there.
+
+    Raises:
+        MoeSpamError: If Manim is not installed.
+    """
+    try:
+        import manim  # noqa: F401  (checked first, so a missing Manim is named as such)
+    except ImportError as error:
+        raise MoeSpamError('the Manim videos need Manim: pip install -e ".[manim]"') from error
+    return getattr(importlib.import_module(module), name)
+
+
+class ManimCommand:
+    """Mixed into a video command: draws the same video, from the same inputs, with Manim.
+
+    The command it is mixed into gathers the video's inputs in ``inputs(args)``.
+
+    Attributes:
+        manim_video: ``(module, class name)`` of the Manim video.
+    """
+
+    manim_video = None
+
+    def run(self, args, parser):
+        """Gathers the inputs as the matplotlib command does, then draws the Manim video."""
+        video = manim_video(*self.manim_video)
+        finish(video(*self.inputs(args), fps=args.fps), args)

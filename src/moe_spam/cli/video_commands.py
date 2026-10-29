@@ -1,7 +1,8 @@
 """The commands that make and encode videos.
 
-``architecture-video``, ``inference-video``, ``how-it-works-video``,
-``model-diagram-video`` and ``encode-video``.
+``architecture-video``, ``inference-video``, ``how-it-works-video``, ``model-diagram-video``
+and ``encode-video``; and the first four drawn with Manim: ``architecture-manim``,
+``inference-manim``, ``how-it-works-manim`` and ``model-diagram-manim``.
 """
 
 from moe_spam.analysis.benchmark import RECORD, SIZES, Benchmark, saved_timings
@@ -9,6 +10,7 @@ from moe_spam.analysis.model_facts import ModelFacts
 from moe_spam.analysis.routing import RouterProbe
 from moe_spam.cli.common import (
     Command,
+    ManimCommand,
     add_fps_option,
     add_video_options,
     finish,
@@ -41,11 +43,23 @@ class ArchitectureVideoCommand(Command):
 
     def run(self, args, parser):
         """Picks the two messages, then draws and encodes the video."""
+        finish(ArchitectureVideo(*self.inputs(args), fps=args.fps), args)
+
+    def inputs(self, args):
+        """Returns the video's ``(picks,)``, and says which messages it follows."""
         checkpoint = Checkpoint.load(args.checkpoint).require(n_layers=LAYERS, n_experts=EXPERTS)
         picks = ranked_examples(checkpoint, SpamData.prepare())
         for label, pick in picks.items():
             print(f"{label}: {pick.text!r}  p(spam) = {pick.trace.p_spam:.3f}")
-        finish(ArchitectureVideo(picks, fps=args.fps), args)
+        return (picks,)
+
+
+class ArchitectureManimCommand(ManimCommand, ArchitectureVideoCommand):
+    """``moe-spam architecture-manim``: the architecture video, drawn with Manim."""
+
+    name = "architecture-manim"
+    help = 'draw the architecture video with Manim (needs: pip install -e ".[manim]")'
+    manim_video = ("moe_spam.viz.architecture_manim.video", "ArchitectureManimVideo")
 
 
 class InferenceVideoCommand(Command):
@@ -62,6 +76,10 @@ class InferenceVideoCommand(Command):
 
     def run(self, args, parser):
         """Measures (or reuses) the timings, then draws and encodes the video."""
+        finish(InferenceVideo(*self.inputs(args), fps=args.fps), args)
+
+    def inputs(self, args):
+        """Returns the video's ``(trace, measured, d_ff)``, measuring unless told to reuse."""
         d_model, d_ff, n_experts = SIZES["ours"]
         moe = Checkpoint.load(args.checkpoint).require(d_model=d_model, d_ff=d_ff,
                                                        n_experts=n_experts)
@@ -75,7 +93,7 @@ class InferenceVideoCommand(Command):
         measured = saved_timings() if args.reuse else None
         if not measured or not set(MODEL_NAMES) <= set(measured.get("models") or {}):
             measured = self._measure(moe, dense, pick.text, data)
-        finish(InferenceVideo(pick.trace, measured, d_ff=d_ff, fps=args.fps), args)
+        return pick.trace, measured, d_ff
 
     @staticmethod
     def _dense_model(d_model, d_ff):
@@ -99,6 +117,14 @@ class InferenceVideoCommand(Command):
         return benchmark.record(benchmark.layers(), models, len(batch))
 
 
+class InferenceManimCommand(ManimCommand, InferenceVideoCommand):
+    """``moe-spam inference-manim``: the inference video, drawn with Manim."""
+
+    name = "inference-manim"
+    help = 'draw the inference video with Manim (needs: pip install -e ".[manim]")'
+    manim_video = ("moe_spam.viz.inference_manim.video", "InferenceManimVideo")
+
+
 class HowItWorksVideoCommand(Command):
     """``moe-spam how-it-works-video``: the README's diagram and routing equations, animated."""
 
@@ -112,6 +138,10 @@ class HowItWorksVideoCommand(Command):
 
     def run(self, args, parser):
         """Follows the spam example's surest word through the router, then draws the video."""
+        finish(HowItWorksVideo(*self.inputs(args), fps=args.fps), args)
+
+    def inputs(self, args):
+        """Returns the video's ``(trace, step, balance, n_messages)``, and says what it follows."""
         checkpoint = Checkpoint.load(args.checkpoint).require(n_layers=N_LAYERS,
                                                               n_experts=N_EXPERTS)
         data = SpamData.prepare()
@@ -121,8 +151,15 @@ class HowItWorksVideoCommand(Command):
         balance = probe.balance([m.text for m in data.test_messages])
         print(f"message: {pick.text!r}\ntoken: {step.word!r} in layer {self.LAYER + 1}, "
               f"expert {step.expert + 1} (p = {step.p_i:.2f})")
-        finish(HowItWorksVideo(pick.trace, step, balance, len(data.test_messages),
-                                fps=args.fps), args)
+        return pick.trace, step, balance, len(data.test_messages)
+
+
+class HowItWorksManimCommand(ManimCommand, HowItWorksVideoCommand):
+    """``moe-spam how-it-works-manim``: the how-it-works video, drawn with Manim."""
+
+    name = "how-it-works-manim"
+    help = 'draw the how-it-works video with Manim (needs: pip install -e ".[manim]")'
+    manim_video = ("moe_spam.viz.how_it_works_manim.video", "HowItWorksManimVideo")
 
 
 class ModelDiagramVideoCommand(Command):
@@ -137,6 +174,10 @@ class ModelDiagramVideoCommand(Command):
 
     def run(self, args, parser):
         """Counts the model's parameters, routes the spam example, then draws the video."""
+        finish(ModelDiagramVideo(*self.inputs(args), fps=args.fps), args)
+
+    def inputs(self, args):
+        """Returns the video's ``(facts, trace, probs)``, and says what it shows."""
         checkpoint = Checkpoint.load(args.checkpoint).require(n_layers=N_LAYERS,
                                                               n_experts=N_EXPERTS)
         pick = ranked_examples(checkpoint, SpamData.prepare())["spam"]
@@ -144,7 +185,15 @@ class ModelDiagramVideoCommand(Command):
         probs = RouterProbe(checkpoint.model, checkpoint.vocab).probs(pick.text, 0)
         print(f"message: {pick.text!r}\n{facts.total_params:,} parameters, "
               f"{facts.active_params:,} active per token")
-        finish(ModelDiagramVideo(facts, pick.trace, probs, fps=args.fps), args)
+        return facts, pick.trace, probs
+
+
+class ModelDiagramManimCommand(ManimCommand, ModelDiagramVideoCommand):
+    """``moe-spam model-diagram-manim``: the model-diagram video, drawn with Manim."""
+
+    name = "model-diagram-manim"
+    help = 'draw the model-diagram video with Manim (needs: pip install -e ".[manim]")'
+    manim_video = ("moe_spam.viz.model_diagram_manim.video", "ModelDiagramManimVideo")
 
 
 class EncodeVideoCommand(Command):

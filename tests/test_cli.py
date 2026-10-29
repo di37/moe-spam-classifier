@@ -34,7 +34,8 @@ def test_every_command_has_a_subparser():
     assert set(commands) == {"train", "baselines", "benchmark", "architecture-video",
                              "inference-video", "how-it-works-video", "model-diagram-video",
                              "why-moe-video", "balancing-video", "exercises-video",
-                             "encode-video"}
+                             "encode-video", "architecture-manim", "inference-manim",
+                             "how-it-works-manim", "model-diagram-manim", "why-moe-manim"}
 
 
 def test_the_command_line_exits_with_status_zero(tiny_project):

@@ -8,9 +8,10 @@ import textwrap
 import numpy as np
 
 from moe_spam.training.history import TokenRow
+from moe_spam.viz.canvas import CAPTION_X, CAPTION_Y
 from moe_spam.viz.panels import draw_tokens
 from moe_spam.viz.style import AXIS, EXPERT_COLORS, GRID, INK, INK_2, MONO, MUTED
-from moe_spam.viz.training.frames import CAPTION_CHARS, CAPTION_Y, TITLE, balancing_label
+from moe_spam.viz.training.frames import CAPTION_CHARS, TITLE, balancing_label
 from moe_spam.viz.training.story import ROUTED_LAYER, p_text
 from moe_spam.viz.video import ease
 
@@ -46,7 +47,7 @@ def draw_data(canvas, story, examples, chapter, t):
     """The split, as two bars of spam and ham, and the dashboard's two example messages."""
     f = story.facts
     canvas.title(TITLE, chapter)
-    canvas.caption(0.015, CAPTION_Y, story.data_caption(), CAPTION_CHARS)
+    canvas.caption(CAPTION_X, CAPTION_Y, story.data_caption(), CAPTION_CHARS)
     ax = canvas.axes(DATA_RECT)
     grow = ease(t * 1.5)
     rows = (("held out for testing", f.n_spam, f.n_ham), ("to learn from", f.train_spam,
@@ -74,7 +75,7 @@ def draw_prediction(canvas, story, chapter, t):
     """One unseen message through the final model: its tokens, layer 2's router, the verdict."""
     trace = story.trace
     canvas.title(TITLE, chapter)
-    canvas.caption(0.015, CAPTION_Y, story.prediction_caption(), CAPTION_CHARS)
+    canvas.caption(CAPTION_X, CAPTION_Y, story.prediction_caption(), CAPTION_CHARS)
     label = "spam" if story.is_spam else "ham"
     row = TokenRow(label, tuple(trace.words), tuple(trace.experts[0]), trace.p_spam)
     ax = canvas.axes(TOKENS_RECT)

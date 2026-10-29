@@ -10,6 +10,7 @@ one message at a time (latency), and the whole trained dense and MoE classifiers
 from moe_spam.analysis.benchmark import LAYERS, LayerCost
 from moe_spam.model.bert import N_EXPERTS
 from moe_spam.paths import PATHS
+from moe_spam.viz.canvas import CAPTION_X, CAPTION_Y
 from moe_spam.viz.inference.lanes import Lanes, draw_bars, lane_labels
 from moe_spam.viz.inference.script import BEATS, SCENE_TITLES, captions
 from moe_spam.viz.motion import token_progress
@@ -77,7 +78,7 @@ class InferenceVideo(Video):
         # A token counts as soon as it goes in, so the bars and the title always agree.
         counted = min(n, int(done) + 1) if streaming else int(done)
         canvas.title(TITLE, SCENE_TITLES[scene])
-        canvas.caption(0.015, 0.905, context[scene], CAPTION_CHARS)
+        canvas.caption(CAPTION_X, CAPTION_Y, context[scene], CAPTION_CHARS)
         Lanes(self.costs, self.d_ff, EXPERTS).draw(
             canvas.axes(LANES_RECT), trace.words[current] if streaming else None,
             trace.experts[0][current], streaming and done - int(done) < LIT_SHARE)

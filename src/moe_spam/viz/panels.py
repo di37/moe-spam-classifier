@@ -15,6 +15,9 @@ from moe_spam.viz.style import (
     ink_on,
 )
 
+LIGHTEST, SHADES = 0.94, 0.82  # a cell's grey for zero, and how much darker the largest size is
+CELL_FILL = 0.92  # the share of its slot a cell fills, leaving a gap to the next
+
 
 def layout_tokens(words, line_chars, gap=1):
     """Lays words out in lines of a fixed-width font.
@@ -143,7 +146,12 @@ def draw_cells(ax, x0, y0, values, cell_w, cell_h, cols, vmax, alpha=1.0):
     """
     for k, v in enumerate(values):
         row, col = divmod(k, cols)
-        grey = 0.94 - 0.82 * min(1.0, abs(v) / vmax) if vmax > 0 else 0.94
-        ax.add_patch(Rectangle((x0 + col * cell_w, y0 - row * cell_h), cell_w * 0.92,
-                               cell_h * 0.92, facecolor=(grey,) * 3, edgecolor="none",
+        grey = cell_grey(v, vmax)
+        ax.add_patch(Rectangle((x0 + col * cell_w, y0 - row * cell_h), cell_w * CELL_FILL,
+                               cell_h * CELL_FILL, facecolor=(grey,) * 3, edgecolor="none",
                                alpha=alpha))
+
+
+def cell_grey(value, vmax):
+    """The grey (0 black, 1 white) of a cell for ``value``: darker for larger sizes, any sign."""
+    return LIGHTEST - SHADES * min(1.0, abs(value) / vmax) if vmax > 0 else LIGHTEST

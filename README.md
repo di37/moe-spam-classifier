@@ -512,6 +512,11 @@ moe-spam architecture-video             # video 1, from the trained model in che
 moe-spam inference-video                # video 4: measures layers and both models, then draws
 moe-spam inference-video --reuse        # video 4 again, with the timings already saved
 moe-spam how-it-works-video             # the diagram and routing equations, animated
+moe-spam architecture-manim             # videos 1, 4, 5 and 6 and how it works, drawn with Manim:
+moe-spam inference-manim                #   the same beats, words and numbers, moved by Manim
+moe-spam how-it-works-manim             #   (needs: pip install -e ".[manim]")
+moe-spam model-diagram-manim
+moe-spam why-moe-manim
 moe-spam model-diagram-video            # video 5: the architecture diagram, animated
 moe-spam why-moe-video                  # video 6: from one dense FFN to experts
 moe-spam balancing-video                # video 7: needs the 10 seed runs below
@@ -694,6 +699,13 @@ src/moe_spam/
                           script, video
     how_it_works/         the "how it works" video: the diagram, the routing equations'
                           drawings, script, video
+    how_it_works_manim/   the "how it works" video drawn with Manim: the diagram, the
+                          equations, the routing drawings and charts, video
+    architecture_manim/, inference_manim/, model_diagram_manim/, why_moe_manim/
+                          videos 1, 4, 5 and 6 drawn with Manim, beside their matplotlib versions
+    manim_kit/            drawing with Manim in the project's look: matplotlib's text as
+                          shapes, laid out as on the frames; the canvas layout, marks, scene
+                          changes, and the beat-by-beat stage
     model_diagram/        the architecture-diagram video: the stack, the zoomed-in MoE layer
                           and expert, the [CLS] log, script, video
     why_moe/              video 6: the block that grows and splits, the charts, script, video

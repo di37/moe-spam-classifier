@@ -4,7 +4,7 @@ The layout sits a little lower than the frame's top, below a caption under the t
 other videos explain each scene; ``TrainingLesson`` fills that caption in.
 """
 
-from moe_spam.viz.canvas import Canvas
+from moe_spam.viz.canvas import CAPTION_X, CAPTION_Y, Canvas
 from moe_spam.viz.panels import draw_curve, draw_load, draw_shares, draw_tokens
 from moe_spam.viz.style import GRID, INK, INK_2, MUTED
 from moe_spam.viz.ternary import Ternary
@@ -12,7 +12,7 @@ from moe_spam.viz.video import FrameWriter
 
 TITLE = "Tiny BERT + mixture of experts, learning ham vs spam"
 LOSS_LIMITS = (1e-3, 2.0)
-CAPTION_Y, CAPTION_CHARS = 0.905, 170  # where the other videos put a scene's caption
+CAPTION_CHARS = 170  # as the other videos wrap a scene's caption
 DASHBOARD_SCALE = 0.94  # the panels' heights and positions, scaled to leave the caption room
 # The token panel keeps its full height (a three-line message and the legend need it): its top
 # moves down with the others and its bottom into the gap above the next heading.
@@ -97,7 +97,7 @@ class TrainingFrames:
         canvas.title(f"{TITLE}   |   {balancing_label(self.aux_weight)}",
                      steps if chapter is None else f"{chapter}  ·  {steps}")
         if caption:
-            canvas.caption(0.015, CAPTION_Y, caption, CAPTION_CHARS)
+            canvas.caption(CAPTION_X, CAPTION_Y, caption, CAPTION_CHARS)
         self._draw_routing(canvas, state, self.half_width if half_width is None else half_width)
         self._draw_curves(canvas, n_logged)
 

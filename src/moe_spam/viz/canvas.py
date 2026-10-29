@@ -24,7 +24,11 @@ from moe_spam.viz.style import (
 )
 
 FOOTER_BAND = 0.03  # share of the frame's height kept for the footer
-FOOTER_MARGIN = 0.015  # left and right edge of the footer texts
+FOOTER_MARGIN = 0.015  # left and right edge of the footer texts, and of the title and its note
+TITLE_Y = 0.955  # the baseline of the title and its note (a layout height)
+CAPTION_X, CAPTION_Y = 0.015, 0.905  # where a scene's caption hangs from (layout)
+TITLE_SIZE, NOTE_SIZE, CAPTION_SIZE, HEADING_SIZE = 16, 13, 12, 15
+JPEG_QUALITY = 92
 
 
 class Canvas:
@@ -59,7 +63,7 @@ class Canvas:
         """Saves the frame (if all went well), then closes the figure and the style."""
         try:
             if exc_type is None and self.path is not None:
-                self.figure.savefig(self.path, pil_kwargs={"quality": 92})
+                self.figure.savefig(self.path, pil_kwargs={"quality": JPEG_QUALITY})
         finally:
             plt.close(self.figure)
             self._style.__exit__(exc_type, exc, traceback)
@@ -67,12 +71,12 @@ class Canvas:
     def axes(self, rect):
         """Returns new axes at ``rect`` = ``[left, bottom, width, height]`` (layout fractions)."""
         left, bottom, width, height = rect
-        return self.figure.add_axes([left, _above_footer(bottom), width,
+        return self.figure.add_axes([left, above_footer(bottom), width,
                                      height * (1 - FOOTER_BAND)])
 
     def text(self, x, y, text, **style):
         """Writes ``text`` at layout coordinates ``(x, y)``."""
-        return self.figure.text(x, _above_footer(y), text, **style)
+        return self.figure.text(x, above_footer(y), text, **style)
 
     def title(self, title, right=None, **style):
         """Writes the frame's title at the top left and, if given, a note at the top right.
@@ -82,23 +86,24 @@ class Canvas:
             right: The note, or None.
             **style: Extra text properties for the note, e.g. ``math_fontfamily``.
         """
-        self.text(0.015, 0.955, title, fontsize=16, color=INK, weight="bold")
+        self.text(FOOTER_MARGIN, TITLE_Y, title, fontsize=TITLE_SIZE, color=INK, weight="bold")
         if right is not None:
-            self.text(0.985, 0.955, right, ha="right", fontsize=13, color=INK_2, **style)
+            self.text(1 - FOOTER_MARGIN, TITLE_Y, right, ha="right", fontsize=NOTE_SIZE,
+                      color=INK_2, **style)
 
     def heading(self, x, y, text):
         """Writes a section heading at ``(x, y)``."""
-        self.text(x, y, text, fontsize=15, color=INK, weight="bold")
+        self.text(x, y, text, fontsize=HEADING_SIZE, color=INK, weight="bold")
 
     def caption(self, x, y, text, chars, **style):
         """Writes ``text`` wrapped at ``chars`` characters per line, hanging from ``(x, y)``.
 
         Extra ``style`` (text properties, e.g. ``math_fontfamily``) is passed on.
         """
-        self.text(x, y, "\n".join(textwrap.wrap(text, chars)), fontsize=12, color=INK_2,
-                  va="top", **style)
+        self.text(x, y, "\n".join(textwrap.wrap(text, chars)), fontsize=CAPTION_SIZE,
+                  color=INK_2, va="top", **style)
 
 
-def _above_footer(y):
+def above_footer(y):
     """Maps a layout height (0 = bottom of the frame, 1 = top) into the space above the footer."""
     return FOOTER_BAND + y * (1 - FOOTER_BAND)

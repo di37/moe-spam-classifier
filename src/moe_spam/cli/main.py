@@ -6,14 +6,19 @@ import sys
 from moe_spam.cli.lesson_commands import (
     BalancingVideoCommand,
     ExercisesVideoCommand,
+    WhyMoeManimCommand,
     WhyMoeVideoCommand,
 )
 from moe_spam.cli.training_commands import BaselinesCommand, BenchmarkCommand, TrainCommand
 from moe_spam.cli.video_commands import (
+    ArchitectureManimCommand,
     ArchitectureVideoCommand,
     EncodeVideoCommand,
+    HowItWorksManimCommand,
     HowItWorksVideoCommand,
+    InferenceManimCommand,
     InferenceVideoCommand,
+    ModelDiagramManimCommand,
     ModelDiagramVideoCommand,
 )
 from moe_spam.errors import MoeSpamError
@@ -21,7 +26,8 @@ from moe_spam.errors import MoeSpamError
 COMMANDS = (TrainCommand(), BaselinesCommand(), BenchmarkCommand(), ArchitectureVideoCommand(),
             InferenceVideoCommand(), HowItWorksVideoCommand(), ModelDiagramVideoCommand(),
             WhyMoeVideoCommand(), BalancingVideoCommand(), ExercisesVideoCommand(),
-            EncodeVideoCommand())
+            EncodeVideoCommand(), ArchitectureManimCommand(), InferenceManimCommand(),
+            HowItWorksManimCommand(), ModelDiagramManimCommand(), WhyMoeManimCommand())
 
 
 def build_parser():
