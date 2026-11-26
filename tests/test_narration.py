@@ -27,6 +27,7 @@ from test_cli import MOE
 
 BEATS = (Beat("a", 1.0, 0.5), Beat("b", 2.0, 0.0))  # at 10 fps: starts 0 and 1.5 s
 FPS, TAIL = 10, 2.0  # the beats above last 3.5 s; with the tail, 5.5 s and 55 frames
+SERVICE = "eleven"  # what readers of the messages should not see: the service's name
 
 
 def tone(seconds, rate=RATE, freq=440.0):
@@ -212,22 +213,25 @@ def test_speak_explains_what_the_api_refused(status, body, match):
     def opener(request, timeout):
         raise urllib.error.HTTPError(request.full_url, status, "error", {}, io.BytesIO(payload))
 
-    with pytest.raises(MoeSpamError, match=match):
+    with pytest.raises(MoeSpamError, match=match) as caught:
         ElevenLabs("secret", opener=opener).speak(Voice(), "Hi.")
+    assert SERVICE not in str(caught.value).lower()
 
 
 def test_speak_reports_a_network_failure():
     def opener(request, timeout):
         raise urllib.error.URLError("no route to host")
 
-    with pytest.raises(MoeSpamError, match="could not reach ElevenLabs"):
+    with pytest.raises(MoeSpamError, match="could not reach the text-to-speech service") as caught:
         ElevenLabs("secret", opener=opener).speak(Voice(), "Hi.")
+    assert SERVICE not in str(caught.value).lower()
 
 
 def test_client_reads_its_key_from_the_environment():
     assert ElevenLabs.from_environment({KEY_VARIABLE: "k"}).api_key == "k"
-    with pytest.raises(MoeSpamError, match=KEY_VARIABLE):
+    with pytest.raises(MoeSpamError, match=KEY_VARIABLE) as caught:
         ElevenLabs.from_environment({KEY_VARIABLE: " "})
+    assert SERVICE not in str(caught.value).lower()
 
 
 def test_cache_speaks_a_line_once_and_reuses_its_clip(tmp_path):

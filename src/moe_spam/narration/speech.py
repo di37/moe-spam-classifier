@@ -17,7 +17,8 @@ from pathlib import Path
 from moe_spam.errors import MoeSpamError
 
 API_URL = "https://api.elevenlabs.io/v1/text-to-speech/{voice_id}"
-KEY_VARIABLE = "ELEVENLABS_API_KEY"
+KEY_VARIABLE = "TTS_API_KEY"
+SERVICE = "text-to-speech service"  # how messages to the user name the API
 DEFAULT_VOICE = "TX3LPaxmHKxFdv7VOQHJ"
 DEFAULT_MODEL = "eleven_multilingual_v2"
 SPEEDS = (0.7, 1.2)  # the speaking speeds the API accepts; 1 is the voice's own pace
@@ -93,7 +94,7 @@ class ElevenLabs:
 
     @classmethod
     def from_environment(cls, environ=None):
-        """Returns a client with the key in ``ELEVENLABS_API_KEY``.
+        """Returns a client with the key in ``TTS_API_KEY``.
 
         Raises:
             MoeSpamError: If the variable is not set.
@@ -101,7 +102,7 @@ class ElevenLabs:
         environ = os.environ if environ is None else environ
         key = environ.get(KEY_VARIABLE, "").strip()
         if not key:
-            raise MoeSpamError(f"set {KEY_VARIABLE} to your ElevenLabs API key, for example "
+            raise MoeSpamError(f"set {KEY_VARIABLE} to your text-to-speech API key, for example "
                                f"with `export {KEY_VARIABLE}=...` in ~/.zshrc")
         return cls(key)
 
@@ -123,14 +124,14 @@ class ElevenLabs:
         except urllib.error.HTTPError as error:
             raise MoeSpamError(_refusal(error)) from error
         except urllib.error.URLError as error:
-            raise MoeSpamError(f"could not reach ElevenLabs: {error.reason}") from error
+            raise MoeSpamError(f"could not reach the {SERVICE}: {error.reason}") from error
 
 
 def _refusal(error):
     """Says why the API refused a request, in its own words where it gave any."""
     if error.code == 401:
-        return f"ElevenLabs refused the API key ({_detail(error)}): check {KEY_VARIABLE}"
-    return f"ElevenLabs answered {error.code}: {_detail(error)}"
+        return f"the {SERVICE} refused the API key ({_detail(error)}): check {KEY_VARIABLE}"
+    return f"the {SERVICE} answered {error.code}: {_detail(error)}"
 
 
 def _detail(error):
