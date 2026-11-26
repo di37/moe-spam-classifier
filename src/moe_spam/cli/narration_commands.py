@@ -1,4 +1,4 @@
-"""``moe-spam narrate``: voice the Manim and training videos with ElevenLabs text-to-speech."""
+"""``moe-spam narrate``: voice the Manim and training videos with AI text-to-speech."""
 
 import argparse
 
@@ -14,7 +14,7 @@ from moe_spam.cli.video_commands import (
 from moe_spam.narration.narrator import Narrator
 from moe_spam.narration.scripts import SCRIPTS
 from moe_spam.narration.scripts.training import TrainingNarration, saved_lesson
-from moe_spam.narration.speech import DEFAULT_MODEL, DEFAULT_VOICE, KEY_VARIABLE, SPEEDS, Voice
+from moe_spam.narration.speech import DEFAULT_MODEL, DEFAULT_VOICE, SPEEDS, Voice
 from moe_spam.paths import PATHS
 from moe_spam.training.config import MOE_RUN, NOAUX_RUN
 
@@ -42,8 +42,7 @@ class NarrateCommand(Command):
     """``moe-spam narrate``: record a video's lines and mux them into a copy of it."""
 
     name = "narrate"
-    help = (f"voice the Manim and training videos with ElevenLabs text-to-speech (needs "
-            f"{KEY_VARIABLE})")
+    help = "voice the Manim and training videos with AI text-to-speech (needs an API key)"
 
     def add_arguments(self, parser):
         """Adds the video to narrate, the checkpoint, the voice and ``--dry-run``."""
@@ -56,9 +55,10 @@ class NarrateCommand(Command):
                             help="print each line's timing and what recording costs; record "
                                  "nothing")
         parser.add_argument("--voice", default=DEFAULT_VOICE,
-                            help=f"ElevenLabs voice ID (default: {DEFAULT_VOICE})")
+                            help=f"text-to-speech voice ID (default: {DEFAULT_VOICE})")
         parser.add_argument("--model", default=DEFAULT_MODEL,
-                            help=f"ElevenLabs model ID (default: {DEFAULT_MODEL})")
+                            help="text-to-speech model ID (default: the service's multilingual "
+                                 "model)")
         parser.add_argument("--speed", type=speed, default=1.0,
                             help=f"speaking speed, {SPEEDS[0]} to {SPEEDS[1]} (default: 1)")
 
