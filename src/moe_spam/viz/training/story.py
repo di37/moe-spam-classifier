@@ -188,9 +188,14 @@ class TrainingStory:
                 f"[CLS] token, placed by layer 2's router probabilities; the nearer a corner, the "
                 f"surer the router is of that expert.")
 
+    def phase(self, index):
+        """The number of the phase kept step ``index`` belongs to; the last step closes the last."""
+        return next((p for p, (a, b) in enumerate(self.phases) if a <= index < b),
+                    len(self.phases) - 1)
+
     def training_caption(self, index):
         """The caption shown with kept step ``index``: its phase, quoted at both ends."""
-        first, last = next(((a, b) for a, b in self.phases if a <= index < b), self.phases[-1])
+        first, last = self.phases[self.phase(index)]
         start, end = self.facts.snapshots[first], self.facts.snapshots[last]
         why = ("The load-balancing loss adds a cost that grows when tokens pile onto one expert."
                if self.facts.balanced else "Nothing in the loss asks for an even split.")

@@ -18,6 +18,7 @@ class ProjectPaths:
         checkpoints: Trained models.
         frames: Rendered video frames, one folder per video.
         media: Finished videos and GIFs.
+        audio: Recorded narration clips, one file per spoken line.
     """
 
     data_file: Path = Path("data/raw/sms/SMSSpamCollection")
@@ -25,6 +26,7 @@ class ProjectPaths:
     checkpoints: Path = Path("checkpoints")
     frames: Path = Path("frames")
     media: Path = Path("media")
+    audio: Path = Path("audio")
 
     def checkpoint(self, run: str) -> Path:
         """Returns the checkpoint file of a run, e.g. ``checkpoints/moe.pt``."""
@@ -37,6 +39,10 @@ class ProjectPaths:
     def video(self, video: str) -> Path:
         """Returns a video's output path without extension (``.mp4`` and ``.gif`` are added)."""
         return self.media / video
+
+    def narrated_video(self, video: str) -> Path:
+        """Returns the narrated copy of a video, e.g. ``media/why_moe_manim_narrated.mp4``."""
+        return self.media / f"{video}_narrated.mp4"
 
 
 PATHS = ProjectPaths()

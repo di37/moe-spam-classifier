@@ -35,7 +35,8 @@ def test_every_command_has_a_subparser():
                              "inference-video", "how-it-works-video", "model-diagram-video",
                              "why-moe-video", "balancing-video", "exercises-video",
                              "encode-video", "architecture-manim", "inference-manim",
-                             "how-it-works-manim", "model-diagram-manim", "why-moe-manim"}
+                             "how-it-works-manim", "model-diagram-manim", "why-moe-manim",
+                             "narrate"}
 
 
 def test_the_command_line_exits_with_status_zero(tiny_project):

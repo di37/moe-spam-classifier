@@ -70,6 +70,20 @@ class TrainingConfig:
                    and getattr(self, key) not in in_base.get(key, ())]
         return "_".join([base, *changed])
 
+    @property
+    def train_command(self):
+        """The ``moe-spam`` command that trains and films a run with these settings.
+
+        For example ``train --steps 2 --aux-weight 0``: every setting that differs from its
+        default, in the order the settings are listed.
+        """
+        defaults = asdict(TrainingConfig())
+        changed = [f"--{key.replace('_', '-')} {value:g}" if isinstance(value, float)
+                   else f"--{key.replace('_', '-')} {value}"
+                   for key, value in asdict(self).items()
+                   if key != "no_video" and value != defaults[key]]
+        return " ".join(["train", *changed])
+
     def as_record(self):
         """Returns the settings as a dict, for the run record."""
         return asdict(self)

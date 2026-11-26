@@ -522,6 +522,8 @@ moe-spam why-moe-video                  # video 6: from one dense FFN to experts
 moe-spam balancing-video                # video 7: needs the 10 seed runs below
 moe-spam exercises-video                # video 8: needs the sweep runs below
 moe-spam benchmark                      # only the layer timings, into results/
+moe-spam narrate all --dry-run          # every video's spoken lines, timing and cost
+moe-spam narrate all                    # voice them (needs ELEVENLABS_API_KEY, see below)
 ```
 
 A run with a video takes about 170 seconds on an Apple M4 Max: about 65 s training and
@@ -564,6 +566,34 @@ moe-spam encode-video frames/training_moe media/training_moe
 
 The video commands take the checkpoint to draw (by default `checkpoints/moe.pt`), `--fps`
 and `--no-video` (only draw the frames).
+
+#### Narrating the videos
+
+`moe-spam narrate <video>` voices one of the five Manim videos (`architecture`, `inference`,
+`how-it-works`, `model-diagram`, `why-moe`), one of the two training videos (`training-moe`,
+`training-moe-noaux`), or `all` of them, with [ElevenLabs](https://elevenlabs.io)
+text-to-speech, and writes a copy with sound next to the video, named `<video>_narrated.mp4`.
+The silent video is left as it is, and its timing is not changed: each line starts on its
+scene's first frame and must end before the next line, or nothing is written and the command
+names the lines to shorten. The lines are built from the same trained model and run records as
+the video, so the voice never says a number the screen does not show. A training video's lines
+come from its run's record (settings, every logged step, checkpoint), and say whether the run
+used load balancing.
+
+```bash
+export ELEVENLABS_API_KEY=...           # your key; keep it out of the repository
+moe-spam narrate why-moe --dry-run      # each line's start, length and room, and the cost
+moe-spam narrate why-moe                # record the lines and write the narrated copy
+```
+
+Each recorded line is kept in `audio/`, named after everything that shapes its sound (voice,
+model, settings, text), so running the command again costs nothing, and changing one line
+records only that line. The five Manim videos take about 2,300 characters. What a character
+costs depends on the plan: with the default model (`eleven_multilingual_v2`) a Starter plan
+deducted 0.4 credits per character through the API, so the dry run's "1 credit per character"
+is an upper bound. `--voice`, `--model` and `--speed` (0.7 to 1.2) change the voice; the
+default voice is `TX3LPaxmHKxFdv7VOQHJ`. Render the video first, at the default frame rate:
+the command checks that the video's frames match its beats.
 
 ### 5. Tests
 
@@ -653,7 +683,7 @@ Coverage is about 99%.
 ## Project layout
 
 The code is one package, `moe_spam`, in `src/`. Its sub-packages depend on each other in one
-direction only: `data` → `model` → `analysis` → `training` → `viz` → `cli`.
+direction only: `data` → `model` → `analysis` → `training` → `viz` → `narration` → `cli`.
 
 ```
 pyproject.toml            package metadata, dependencies, the moe-spam command, pytest and ruff
@@ -713,10 +743,19 @@ src/moe_spam/
     exercises/            video 8: the questions, the rules that answer them, video
     shapes.py             boxes, panels, arrows and notes for the diagram videos
     motion.py             movement shared by the videos: a travelling token, a token stream
+  narration/
+    lines.py              a spoken line, and how a voice should say [CLS], MoE and ×
+    timeline.py           when each line starts (its beat's first frame) and its room
+    speech.py             the ElevenLabs API, and the clip cache that never pays twice
+    track.py              clips laid on silence as long as the video, muxed into a copy
+    narrator.py           one video: plan, record what is missing, check the fit, mux
+    scripts/              what each video says, from the same inputs as the video (a training
+                          video's from its run's record)
   cli/                    the moe-spam command: one Command class per subcommand
 tests/                    pytest suite
 results/                  run records written by the commands
 media/                    the videos and GIFs
+audio/                    recorded narration lines (one file per line and voice)
 frames/                   per-frame images (generated)
 checkpoints/              trained models (generated)
 data/raw/                 the downloaded dataset (not included)

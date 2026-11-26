@@ -40,6 +40,42 @@ def still(step, seconds, fps):
     return Beat(step, 1 / fps, seconds - 1 / fps)
 
 
+def chapters(kept, fps=FPS):
+    """Returns the lesson's segments in order: ``(context, [beat])``.
+
+    Args:
+        kept: How many steps the run kept; each one is a training segment of its own, and its
+            context is its index.
+        fps: Frames per second.
+    """
+    parts = [("title", [BEATS["title"]]), ("data", [BEATS["data"]]),
+             ("start", [still("start", STILL_SECONDS["start"], fps)])]
+    counts = spread(TRAINING_SECONDS * fps, kept)
+    parts += [(index, [Beat("training", 1 / fps, (n - 1) / fps)])
+              for index, n in enumerate(counts)]
+    parts += [("final", [still("final", STILL_SECONDS["final"], fps)]),
+              ("prediction", [BEATS["prediction"]]), ("takeaway", [BEATS["takeaway"]])]
+    return parts
+
+
+def lesson_story(history, config, data, checkpoint):
+    """Returns the ``TrainingStory`` of a run, predicting its readable test spam.
+
+    Args:
+        history: What the run logged, with its kept steps.
+        config: Its ``TrainingConfig``.
+        data: The ``SpamData`` it was trained and tested on.
+        checkpoint: Its trained model.
+    """
+    pick = ExampleFinder(checkpoint.vocab).ranked(checkpoint.model,
+                                                  list(data.test_messages))["spam"]
+    facts = LessonFacts.of(history, total_steps=config.steps, aux_weight=config.aux_weight,
+                           seed=config.seed, n_train=len(data.train_ids),
+                           train_spam=int(data.train_labels.sum()), n_test=len(data.test_ids),
+                           n_spam=data.n_spam)
+    return TrainingStory(facts, pick.trace, is_spam=True)
+
+
 class TrainingLesson(Video):
     """A training run told as a lesson.
 
@@ -60,28 +96,12 @@ class TrainingLesson(Video):
     @classmethod
     def of(cls, run, paths=PATHS, fps=FPS):
         """Returns the lesson of a finished ``TrainingRun``, predicting its readable spam pick."""
-        data, config = run.data, run.config
-        checkpoint = Checkpoint.load(run.checkpoint)
-        pick = ExampleFinder(checkpoint.vocab).ranked(checkpoint.model,
-                                                      list(data.test_messages))["spam"]
-        facts = LessonFacts.of(run.history, total_steps=config.steps, aux_weight=config.aux_weight,
-                               seed=config.seed, n_train=len(data.train_ids),
-                               train_spam=int(data.train_labels.sum()), n_test=len(data.test_ids),
-                               n_spam=data.n_spam)
-        return cls(TrainingFrames.of(run), TrainingStory(facts, pick.trace, is_spam=True), run.name,
-                   paths, fps)
+        story = lesson_story(run.history, run.config, run.data, Checkpoint.load(run.checkpoint))
+        return cls(TrainingFrames.of(run), story, run.name, paths, fps)
 
     def segments(self):
         """Returns the chapters in order; each kept step is a segment of its own."""
-        fps = self.fps
-        parts = [("title", [BEATS["title"]]), ("data", [BEATS["data"]]),
-                 ("start", [still("start", STILL_SECONDS["start"], fps)])]
-        counts = spread(TRAINING_SECONDS * fps, len(self.frames.history.kept))
-        parts += [(index, [Beat("training", 1 / fps, (n - 1) / fps)])
-                  for index, n in enumerate(counts)]
-        parts += [("final", [still("final", STILL_SECONDS["final"], fps)]),
-                  ("prediction", [BEATS["prediction"]]), ("takeaway", [BEATS["takeaway"]])]
-        return parts
+        return chapters(len(self.frames.history.kept), self.fps)
 
     def draw(self, canvas, context, beat, t):
         """Draws one frame of the chapter ``beat.step``."""
