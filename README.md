@@ -529,7 +529,7 @@ moe-spam balancing-video                # video 7: needs the 10 seed runs below
 moe-spam exercises-video                # video 8: needs the sweep runs below
 moe-spam benchmark                      # only the layer timings, into results/
 moe-spam narrate all --dry-run          # every video's spoken lines, timing and cost
-moe-spam narrate all                    # voice them (needs ELEVENLABS_API_KEY, see below)
+moe-spam narrate all                    # voice them (needs a text-to-speech API key, see below)
 ```
 
 A run with a video takes about 170 seconds on an Apple M4 Max: about 65 s training and
@@ -577,9 +577,8 @@ and `--no-video` (only draw the frames).
 
 `moe-spam narrate <video>` voices one of the seven Manim videos (`intro`, `architecture`,
 `inference`, `how-it-works`, `model-diagram`, `why-moe`, `conclusion`), one of the two
-training videos (`training-moe`, `training-moe-noaux`), or `all` of them, with
-[ElevenLabs](https://elevenlabs.io)
-text-to-speech, and writes a copy with sound next to the video, named `<video>_narrated.mp4`.
+training videos (`training-moe`, `training-moe-noaux`), or `all` of them, with an AI
+text-to-speech voice, and writes a copy with sound next to the video, named `<video>_narrated.mp4`.
 The silent video is left as it is, and its timing is not changed: each line starts on its
 scene's first frame and must end before the next line, or nothing is written and the command
 names the lines to shorten. The lines are built from the same trained model and run records as
@@ -587,8 +586,10 @@ the video, so the voice never says a number the screen does not show. A training
 come from its run's record (settings, every logged step, checkpoint), and say whether the run
 used load balancing.
 
+The command reads your text-to-speech API key from an environment variable, and names that
+variable if the key is missing. Keep the key out of the repository.
+
 ```bash
-export ELEVENLABS_API_KEY=...           # your key; keep it out of the repository
 moe-spam narrate why-moe --dry-run      # each line's start, length and room, and the cost
 moe-spam narrate why-moe                # record the lines and write the narrated copy
 ```
@@ -596,7 +597,7 @@ moe-spam narrate why-moe                # record the lines and write the narrate
 Each recorded line is kept in `audio/`, named after everything that shapes its sound (voice,
 model, settings, text), so running the command again costs nothing, and changing one line
 records only that line. The five Manim videos take about 2,300 characters. What a character
-costs depends on the plan: with the default model (`eleven_multilingual_v2`) a Starter plan
+costs depends on the plan: with the default model, a Starter plan
 deducted 0.4 credits per character through the API, so the dry run's "1 credit per character"
 is an upper bound. `--voice`, `--model` and `--speed` (0.7 to 1.2) change the voice; the
 default voice is `TX3LPaxmHKxFdv7VOQHJ`. Render the video first, at the default frame rate:
@@ -755,7 +756,7 @@ src/moe_spam/
   narration/
     lines.py              a spoken line, and how a voice should say [CLS], MoE and ×
     timeline.py           when each line starts (its beat's first frame) and its room
-    speech.py             the ElevenLabs API, and the clip cache that never pays twice
+    speech.py             the text-to-speech API, and the clip cache that never pays twice
     track.py              clips laid on silence as long as the video, muxed into a copy
     narrator.py           one video: plan, record what is missing, check the fit, mux
     scripts/              what each video says, from the same inputs as the video (a training

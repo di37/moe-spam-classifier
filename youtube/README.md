@@ -19,7 +19,7 @@ thumbnail line. Each description is complete on its own, ready to paste into You
 
 - **Playlist:** "Mixture of Experts, from scratch", in part order.
 - **Category:** Education. **Audience:** not made for kids. **Language:** English.
-- **Altered or synthetic content:** the narration is an AI voice (ElevenLabs). YouTube asks
+- **Altered or synthetic content:** the narration is an AI voice. YouTube asks
   creators to disclose realistic AI-generated content, and says the label does not limit reach
   or monetization; its examples do not settle stock AI narration either way, so ticking it is
   the safe choice. The descriptions also say so in their credits.

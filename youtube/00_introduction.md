@@ -35,7 +35,7 @@ The series
 
 Code: https://github.com/di37/moe-spam-classifier
 Data: SMS Spam Collection (Almeida, Gómez Hidalgo and Yamakami, ACM DocEng 2011): https://archive.ics.uci.edu/dataset/228/sms+spam+collection
-Animated with Manim. Narration: AI voice (ElevenLabs).
+Animated with Manim. Narration: AI voice.
 
 #MixtureOfExperts #MachineLearning #DeepLearning
 ```

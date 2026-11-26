@@ -37,7 +37,7 @@ Mixture of Experts, from scratch
 Code: https://github.com/di37/moe-spam-classifier
 Data: SMS Spam Collection, by T. A. Almeida, J. M. Gómez Hidalgo and A. Yamakami, "Contributions to the Study of SMS Spam Filtering: New Collection and Results", ACM DocEng 2011. UCI Machine Learning Repository: https://archive.ics.uci.edu/dataset/228/sms+spam+collection
 Papers: Fedus et al. 2021 (Switch Transformer), https://arxiv.org/abs/2101.03961 · Shazeer et al. 2017, https://arxiv.org/abs/1701.06538
-Drawn with matplotlib. Narration: AI voice (ElevenLabs).
+Drawn with matplotlib. Narration: AI voice.
 
 #MixtureOfExperts #MachineLearning #DeepLearning
 ```
