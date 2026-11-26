@@ -6,7 +6,7 @@ from pathlib import Path
 import imageio_ffmpeg
 
 from moe_spam.errors import MoeSpamError
-from moe_spam.narration.speech import ClipCache, ElevenLabs, Voice
+from moe_spam.narration.speech import ClipCache, SpeechClient, Voice
 from moe_spam.narration.timeline import Timeline
 from moe_spam.narration.track import build_track, decode, mux, write_wav
 from moe_spam.paths import PATHS
@@ -28,7 +28,7 @@ class Narrator:
     """
 
     def __init__(self, voice=None, paths=PATHS, fps=FPS, tail=VIDEO_ENCODER.hold_last,
-                 client_factory=ElevenLabs.from_environment):
+                 client_factory=SpeechClient.from_environment):
         """Creates the narrator; ``client_factory`` is called only if a line must be recorded."""
         self.voice = voice or Voice()
         self.paths = paths

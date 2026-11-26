@@ -17,7 +17,7 @@ from moe_spam.errors import MoeSpamError
 from moe_spam.narration.lines import CHARS_PER_SECOND, Line, spoken
 from moe_spam.narration.narrator import Narrator
 from moe_spam.narration.scripts.base import NarrationScript
-from moe_spam.narration.speech import KEY_VARIABLE, ClipCache, ElevenLabs, Voice
+from moe_spam.narration.speech import KEY_VARIABLE, ClipCache, SpeechClient, Voice
 from moe_spam.narration.timeline import END_PAD, GAP, LEAD, Timeline
 from moe_spam.narration.track import RATE, build_track, decode, mux, write_wav
 from moe_spam.paths import ProjectPaths
@@ -192,7 +192,7 @@ def test_speak_posts_the_request_and_returns_the_audio():
         sent.append(request)
         return FakeResponse(b"ID3audio")
 
-    assert ElevenLabs("secret", opener=opener).speak(Voice(voice_id="v1"), "Hi.") == b"ID3audio"
+    assert SpeechClient("secret", opener=opener).speak(Voice(voice_id="v1"), "Hi.") == b"ID3audio"
     request = sent[0]
     assert request.full_url == ("https://api.elevenlabs.io/v1/text-to-speech/v1"
                                 "?output_format=mp3_44100_128")
@@ -214,7 +214,7 @@ def test_speak_explains_what_the_api_refused(status, body, match):
         raise urllib.error.HTTPError(request.full_url, status, "error", {}, io.BytesIO(payload))
 
     with pytest.raises(MoeSpamError, match=match) as caught:
-        ElevenLabs("secret", opener=opener).speak(Voice(), "Hi.")
+        SpeechClient("secret", opener=opener).speak(Voice(), "Hi.")
     assert SERVICE not in str(caught.value).lower()
 
 
@@ -223,14 +223,14 @@ def test_speak_reports_a_network_failure():
         raise urllib.error.URLError("no route to host")
 
     with pytest.raises(MoeSpamError, match="could not reach the text-to-speech service") as caught:
-        ElevenLabs("secret", opener=opener).speak(Voice(), "Hi.")
+        SpeechClient("secret", opener=opener).speak(Voice(), "Hi.")
     assert SERVICE not in str(caught.value).lower()
 
 
 def test_client_reads_its_key_from_the_environment():
-    assert ElevenLabs.from_environment({KEY_VARIABLE: "k"}).api_key == "k"
+    assert SpeechClient.from_environment({KEY_VARIABLE: "k"}).api_key == "k"
     with pytest.raises(MoeSpamError, match=KEY_VARIABLE) as caught:
-        ElevenLabs.from_environment({KEY_VARIABLE: " "})
+        SpeechClient.from_environment({KEY_VARIABLE: " "})
     assert SERVICE not in str(caught.value).lower()
 
 

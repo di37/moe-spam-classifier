@@ -12,7 +12,8 @@ from moe_spam.cli.main import build_parser
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_DOCS = [ROOT / "README.md", *sorted((ROOT / "youtube").glob("*.md"))]
 SOURCES = sorted([*(ROOT / "src").rglob("*.py"), *(ROOT / "tests").rglob("*.py")])
-DOCUMENTED = (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)
+DEFINITIONS = (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)
+DOCUMENTED = (ast.Module, *DEFINITIONS)
 SERVICE = "eleven"  # its name, its model names and its key's variable all start with this
 
 
@@ -41,3 +42,25 @@ def test_no_comment_or_docstring_names_the_voice_service():
                                                  if SERVICE in text.lower()]
              for path in SOURCES}
     assert {path: texts for path, texts in named.items() if texts} == {}
+
+
+def names(path):
+    """Every name the Python file at ``path`` defines, imports or uses."""
+    found = []
+    for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+        if isinstance(node, DEFINITIONS):
+            found.append(node.name)
+        elif isinstance(node, ast.Name):
+            found.append(node.id)
+        elif isinstance(node, ast.Attribute):
+            found.append(node.attr)
+        elif isinstance(node, ast.alias):
+            found.append(node.name)
+    return found
+
+
+def test_no_class_function_or_variable_name_names_the_voice_service():
+    named = {path.relative_to(ROOT).as_posix(): sorted({n for n in names(path)
+                                                        if SERVICE in n.lower()})
+             for path in SOURCES}
+    assert {path: found for path, found in named.items() if found} == {}

@@ -79,7 +79,7 @@ class Voice:
         return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:24]
 
 
-class ElevenLabs:
+class SpeechClient:
     """The text-to-speech endpoint.
 
     Attributes:
@@ -153,7 +153,7 @@ class ClipCache:
         spent: Characters this cache has sent to the API, which is what the service bills.
     """
 
-    def __init__(self, folder, client_factory=ElevenLabs.from_environment):
+    def __init__(self, folder, client_factory=SpeechClient.from_environment):
         """Creates the cache; the client is made only when a clip has to be recorded."""
         self.folder = Path(folder)
         self.spent = 0
