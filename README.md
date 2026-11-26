@@ -4,6 +4,10 @@ A small, readable project for learning how a mixture-of-experts (MoE) layer work
 ([Shazeer et al., 2017](https://arxiv.org/abs/1701.06538);
 [Fedus et al., 2021](https://arxiv.org/abs/2101.03961)) by watching one learn.
 
+**Watch the series:** nine short narrated videos, on
+[the project's site](https://di37.github.io/moe-spam-classifier/) or as
+[a YouTube playlist](https://www.youtube.com/playlist?list=PLJpLF56tWVVM).
+
 A tiny BERT-style encoder ([Devlin et al., 2019](https://arxiv.org/abs/1810.04805)), built
 from scratch in PyTorch, learns to tell spam text messages from normal ones ("ham") in the
 [SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection).
@@ -760,6 +764,8 @@ src/moe_spam/
 tests/                    pytest suite
 results/                  run records written by the commands
 media/                    the videos and GIFs
+docs/                     the GitHub Pages site: the series on YouTube, played in place
+youtube/                  the YouTube drafts: titles, descriptions, chapters and tags
 audio/                    recorded narration lines (one file per line and voice)
 frames/                   per-frame images (generated)
 checkpoints/              trained models (generated)

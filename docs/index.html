@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixture of Experts, from Scratch · Isham Rashik</title>
+<meta name="description" content="Watch a mixture of experts learn: a tiny BERT with 3 experts per layer, built from scratch in PyTorch and trained to tell spam texts from normal ones. Nine short narrated videos, every number from the trained model.">
+<link rel="canonical" href="https://di37.github.io/moe-spam-classifier/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mixture of Experts, from Scratch">
+<meta property="og:description" content="Watch a mixture of experts learn: a tiny BERT with 3 experts per layer, built from scratch in PyTorch. Nine short narrated videos, every number from the trained model.">
+<meta property="og:url" content="https://di37.github.io/moe-spam-classifier/">
+<meta property="og:image" content="https://i.ytimg.com/vi/veJ9_JMmwIM/maxresdefault.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2541'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='%23ffffff' text-anchor='middle'%3EIR%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top"><span class="mark">IR</span><span class="brand-name">Mixture of Experts, from Scratch</span></a>
+  <nav aria-label="Sections"><a href="#why">Why</a><a href="#videos">The series</a><a href="#learn">What you'll learn</a><a href="#run">Quick start</a></nav>
+  <span class="header-line">Engineering AI with Clarity</span>
+  <a class="btn btn-small" href="https://github.com/di37/moe-spam-classifier">★ Star on GitHub</a>
+</header>
+<main id="top">
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">MIXTURE OF EXPERTS, ANIMATED</p>
+    <h1>Watch a mixture of experts learn.<br><span>Then follow every token to its expert.</span></h1>
+    <p class="lead">A tiny BERT whose feed-forward layers are mixtures of 3 experts, built from scratch
+    in PyTorch and trained to tell spam texts from normal ones. Every number on screen comes from the
+    trained model. <b>Nine short videos, about 7 minutes in all.</b></p>
+    <div class="cta"><a class="btn btn-primary" href="#videos">▶ Watch the 9 videos</a>
+    <a class="btn" href="https://github.com/di37/moe-spam-classifier">★ Star on GitHub</a></div>
+    <ul class="stats">
+      <li><b>9</b><span>videos</span></li><li><b>3</b><span>experts per layer</span></li>
+      <li><b>444,417</b><span>parameters</span></li><li><b>98.3%</b><span>test accuracy</span></li>
+    </ul>
+  </div>
+  <figure class="hero-media panel">
+    <a class="thumb" data-video="veJ9_JMmwIM" data-title="👋 Mixture of Experts from Scratch: Introduction" data-meta="Introduction · 0:46 · 2560×1440" href="https://www.youtube.com/watch?v=veJ9_JMmwIM&amp;list=PLJpLF56tWVVM"><img src="https://i.ytimg.com/vi/veJ9_JMmwIM/maxresdefault.jpg" width="1280" height="720" alt="Play the introduction: what the series covers and where to start"><span class="play" aria-hidden="true">▶</span><span class="badge">Introduction</span><span class="time">0:46</span></a>
+    <figcaption><span class="experts" aria-hidden="true"><i></i><i></i><i></i></span>Start here: the introduction. Played here, the series carries on, part after part.</figcaption>
+  </figure>
+</section>
+<section id="why" class="panel prose"><h2>🆚 Why this is different from other MoE explainers</h2>
+<p>Most explainers show you a diagram of a mixture of experts. This shows you <strong>a real one, trained and running</strong>.</p>
+<table>
+<thead>
+<tr><th>📺 Most MoE explainers</th><th>🎬 Here</th></tr>
+</thead>
+<tbody>
+<tr><td>🎨 Boxes and arrows, drawn to look right</td><td>🔁 Every number on screen comes from the trained model: its routing, its errors, its timings</td></tr>
+<tr><td>🏔️ Models with billions of parameters that no one can run at home</td><td>💻 444,417 parameters, trained on a laptop CPU in about a minute</td></tr>
+<tr><td>📣 "MoE is faster and better"</td><td>⚖️ Measured honestly: at this size MoE brings no accuracy gain, and the classifier runs 2.1× slower. The series shows why, and when MoE pays off</td></tr>
+<tr><td>🧮 Equations on a slide</td><td>🎯 The router's softmax, its top-1 choice and the scaled output, worked through with one token's real numbers</td></tr>
+</tbody>
+</table>
+<p class="muted">Built on the ideas of <a href="https://arxiv.org/abs/1701.06538">Shazeer et al. 2017</a> and the
+Switch Transformer, <a href="https://arxiv.org/abs/2101.03961">Fedus et al. 2021</a>.</p></section>
+<section id="videos">
+  <h2>🎬 The series</h2>
+  <p class="section-lead">Watch in order: each part builds on the one before. Click a card to play it here;
+  the link in the player opens straight to that video, ready to share.</p>
+  <div class="grid">
+    <a class="card" data-video="veJ9_JMmwIM" data-title="👋 Mixture of Experts from Scratch: Introduction" data-meta="Introduction · 0:46 · 2560×1440" href="https://www.youtube.com/watch?v=veJ9_JMmwIM&amp;list=PLJpLF56tWVVM"><span class="thumb"><img src="https://i.ytimg.com/vi/veJ9_JMmwIM/hq720.jpg" width="1280" height="720" loading="lazy" alt="Preview: Mixture of Experts from Scratch: Introduction"><span class="play" aria-hidden="true">▶</span><span class="badge badge-scene">Introduction</span><span class="time">0:46</span></span><span class="card-title">👋 Introduction</span><span class="card-desc">two real messages and the model's verdicts, 3 experts and a router, the model's own numbers, and the seven parts ahead</span></a>
+    <a class="card" data-video="6-pSixDI07Y" data-title="📨 How a Mixture-of-Experts Model Reads a Message" data-meta="Part 1 of 7 · 0:54 · 2560×1440" href="https://www.youtube.com/watch?v=6-pSixDI07Y&amp;list=PLJpLF56tWVVM"><span class="thumb"><img src="https://i.ytimg.com/vi/6-pSixDI07Y/hq720.jpg" width="1280" height="720" loading="lazy" alt="Preview: How a Mixture-of-Experts Model Reads a Message"><span class="play" aria-hidden="true">▶</span><span class="badge">Part 1 of 7</span><span class="time">0:54</span></span><span class="card-title">📨 How a Mixture-of-Experts Model Reads a Message</span><span class="card-desc">one spam text and one normal message, followed through the model, token by token, to the verdict</span></a>
+    <a class="card" data-video="7QPLyElVW54" data-title="🧭 How MoE Routing Works: Softmax, Top-1 and Load Balancing" data-meta="Part 2 of 7 · 0:46 · 2560×1440" href="https://www.youtube.com/watch?v=7QPLyElVW54&amp;list=PLJpLF56tWVVM"><span class="thumb"><img src="https://i.ytimg.com/vi/7QPLyElVW54/hq720.jpg" width="1280" height="720" loading="lazy" alt="Preview: How MoE Routing Works: Softmax, Top-1 and Load Balancing"><span class="play" aria-hidden="true">▶</span><span class="badge">Part 2 of 7</span><span class="time">0:46</span></span><span class="card-title">🧭 How MoE Routing Works</span><span class="card-desc">softmax, top-1 and a scaled output, with one token's real numbers; then the load-balancing loss</span></a>
+    <a class="card" data-video="27OWClqSTYk" data-title="📈 Watch a Mixture of Experts Train, With Load Balancing" data-meta="Part 3 of 7 · 1:06 · 2560×1440" href="https://www.youtube.com/watch?v=27OWClqSTYk&amp;list=PLJpLF56tWVVM"><span class="thumb"><img src="https://i.ytimg.com/vi/27OWClqSTYk/hq720.jpg" width="1280" height="720" loading="lazy" alt="Preview: Watch a Mixture of Experts Train, With Load Balancing"><span class="play" aria-hidden="true">▶</span><span class="badge badge-training">Part 3 of 7</span><span class="time">1:06</span></span><span class="card-title">📈 Watch a Mixture of Experts Train</span><span class="card-desc">800 steps on the same test messages: errors fall from 423 to 17, and every expert keeps its share</span></a>
+    <a class="card" data-video="XfRts6E6Uf4" data-title="💥 Expert Collapse: MoE Training Without Load Balancing" data-meta="Part 4 of 7 · 1:06 · 2560×1440" href="https://www.youtube.com/watch?v=XfRts6E6Uf4&amp;list=PLJpLF56tWVVM"><span class="thumb"><img src="https://i.ytimg.com/vi/XfRts6E6Uf4/hq720.jpg" width="1280" height="720" loading="lazy" alt="Preview: Expert Collapse: MoE Training Without Load Balancing"><span class="play" aria-hidden="true">▶</span><span class="badge badge-training">Part 4 of 7</span><span class="time">1:06</span></span><span class="card-title">💥 Expert Collapse</span><span class="card-desc">the same run without load balancing: one expert ends up with 80% of layer 2's tokens</span></a>
+    <a class="card" data-video="kUgmrOx2bL8" data-title="⏱️ Does Mixture of Experts Make Inference Faster? Measured" data-meta="Part 5 of 7 · 0:37 · 2560×1440" href="https://www.youtube.com/watch?v=kUgmrOx2bL8&amp;list=PLJpLF56tWVVM"><span class="thumb"><img src="https://i.ytimg.com/vi/kUgmrOx2bL8/hq720.jpg" width="1280" height="720" loading="lazy" alt="Preview: Does Mixture of Experts Make Inference Faster? Measured"><span class="play" aria-hidden="true">▶</span><span class="badge badge-inference">Part 5 of 7</span><span class="time">0:37</span></span><span class="card-title">⏱️ Does MoE Make Inference Faster?</span><span class="card-desc">the work counted, then timed: 5.5× faster with large experts and many tokens, slower one message at a time</span></a>
+    <a class="card" data-video="y9CNffycwy8" data-title="🤔 Why Mixture of Experts? Capacity Without the Compute" data-meta="Part 6 of 7 · 0:38 · 2560×1440" href="https://www.youtube.com/watch?v=y9CNffycwy8&amp;list=PLJpLF56tWVVM"><span class="thumb"><img src="https://i.ytimg.com/vi/y9CNffycwy8/hq720.jpg" width="1280" height="720" loading="lazy" alt="Preview: Why Mixture of Experts? Capacity Without the Compute"><span class="play" aria-hidden="true">▶</span><span class="badge">Part 6 of 7</span><span class="time">0:38</span></span><span class="card-title">🤔 Why Mixture of Experts?</span><span class="card-desc">one feed-forward network, made 3× wider, then cut into 3 experts: the weights of the wide one, the work of the narrow one</span></a>
+    <a class="card" data-video="OdNXthBM8KA" data-title="🏗️ Tiny BERT + Mixture of Experts as an Architecture Diagram" data-meta="Part 7 of 7 · 0:47 · 2560×1440" href="https://www.youtube.com/watch?v=OdNXthBM8KA&amp;list=PLJpLF56tWVVM"><span class="thumb"><img src="https://i.ytimg.com/vi/OdNXthBM8KA/hq720.jpg" width="1280" height="720" loading="lazy" alt="Preview: Tiny BERT + Mixture of Experts as an Architecture Diagram"><span class="play" aria-hidden="true">▶</span><span class="badge">Part 7 of 7</span><span class="time">0:47</span></span><span class="card-title">🏗️ The Architecture Diagram</span><span class="card-desc">the whole model drawn the way LLMs are, while a spam message's [CLS] token climbs through it</span></a>
+    <a class="card" data-video="465jglr71Wg" data-title="🎓 Mixture of Experts from Scratch: What We Learned" data-meta="Conclusion · 0:43 · 2560×1440" href="https://www.youtube.com/watch?v=465jglr71Wg&amp;list=PLJpLF56tWVVM"><span class="thumb"><img src="https://i.ytimg.com/vi/465jglr71Wg/hq720.jpg" width="1280" height="720" loading="lazy" alt="Preview: Mixture of Experts from Scratch: What We Learned"><span class="play" aria-hidden="true">▶</span><span class="badge badge-scene">Conclusion</span><span class="time">0:43</span></span><span class="card-title">🎓 What We Learned</span><span class="card-desc">routing, balancing and capacity in the model's own numbers, when MoE pays off, and a thank-you</span></a>
+  </div>
+  <p class="playlist-link"><a class="btn" href="https://www.youtube.com/playlist?list=PLJpLF56tWVVM">▶ Play the whole playlist on YouTube</a></p>
+</section>
+<section id="learn" class="panel prose"><h2>🎁 What you'll get out of it</h2>
+<p>After the nine videos, you should be able to explain:</p>
+<ul>
+<li>why the MoE layer holds 3 times the weights of one feed-forward network, but does about the same work per token;</li>
+<li>how the router picks one expert for each token, and why that expert's output is multiplied by the router's probability <i>p</i><sub><i>i</i></sub>;</li>
+<li>what expert collapse is, and how the load-balancing loss prevents it;</li>
+<li>why none of this makes <em>this</em> small model more accurate or faster.</li>
+</ul>
+<p>If one is still unclear, <a href="https://github.com/di37/moe-spam-classifier/blob/main/EXERCISES.md">the exercises</a>
+have a short one for each, with its answer.</p></section>
+<section id="run" class="panel prose"><h2>🚀 Quick start</h2>
+<p>You need Python 3.10 or newer. Everything runs on the CPU, and <code>imageio-ffmpeg</code> brings its own ffmpeg.</p>
+<pre><code>git clone https://github.com/di37/moe-spam-classifier.git
+cd moe-spam-classifier
+python -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -e ".[dev]"
+</code></pre>
+<p>📥 <strong>Get the data</strong>: the SMS Spam Collection, about 200 KB.</p>
+<pre><code>mkdir -p data/raw
+curl -L -o data/raw/sms_spam_collection.zip "https://archive.ics.uci.edu/static/public/228/sms+spam+collection.zip"
+unzip data/raw/sms_spam_collection.zip -d data/raw/sms
+</code></pre>
+<p>🧪 <strong>Try one experiment</strong>: train without the load-balancing loss, on a seed the repository has not run.</p>
+<pre><code>moe-spam train --seed 5 --aux-weight 0 --no-video
+</code></pre>
+<p>It takes about a minute. Before it ends, predict which expert will take over layer 2, and why that one.
+<a href="https://github.com/di37/moe-spam-classifier/blob/main/EXERCISES.md#3-which-expert-takes-over">Exercise 3</a>
+gives the choices, how to check, and the answer. <code>moe-spam --help</code> lists every command, including the
+ones that render each video.</p></section>
+<section class="panel closing">
+  <h2>⭐ If mixture of experts finally clicked for you</h2>
+  <p>Star the repository so more learners find it, and share a video with someone learning ML.</p>
+  <a class="btn btn-primary" href="https://github.com/di37/moe-spam-classifier">★ Star on GitHub</a>
+</section>
+</main>
+<footer class="footer"><span>IR · Isham Rashik · AI Engineer · Making AI simplified for all</span><span>Data: <a href="https://archive.ics.uci.edu/dataset/228/sms+spam+collection">SMS Spam Collection</a> (UCI) · Animated with Manim · Narration: AI voice (ElevenLabs)</span></footer>
+<dialog id="player" aria-labelledby="player-title">
+  <div class="player-head"><h3 id="player-title"></h3>
+  <button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>
+  <div class="player-screen"></div>
+  <div class="player-foot"><span class="player-meta"></span>
+  <span><button type="button" class="btn btn-small" data-copy>🔗 Copy link</button>
+  <a class="btn btn-small" data-open target="_blank" rel="noopener">Open on YouTube ↗</a></span></div>
+</dialog>
+<script src="assets/site.js"></script>
+</body>
+</html>
