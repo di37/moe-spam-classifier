@@ -4,6 +4,7 @@ import argparse
 
 from moe_spam.cli.common import Command
 from moe_spam.cli.lesson_commands import WhyMoeManimCommand
+from moe_spam.cli.series_commands import ConclusionManimCommand, IntroManimCommand
 from moe_spam.cli.video_commands import (
     ArchitectureManimCommand,
     HowItWorksManimCommand,
@@ -15,15 +16,16 @@ from moe_spam.narration.scripts import SCRIPTS
 from moe_spam.narration.scripts.training import TrainingNarration, saved_lesson
 from moe_spam.narration.speech import DEFAULT_MODEL, DEFAULT_VOICE, KEY_VARIABLE, SPEEDS, Voice
 from moe_spam.paths import PATHS
-from moe_spam.training.config import MOE_RUN, TrainingConfig
+from moe_spam.training.config import MOE_RUN, NOAUX_RUN
 
 ALL = "all"
 # The command that renders each Manim video gathers its inputs; its narration uses the same.
-RENDERERS = {"architecture": ArchitectureManimCommand, "how-it-works": HowItWorksManimCommand,
-             "inference": InferenceManimCommand, "model-diagram": ModelDiagramManimCommand,
-             "why-moe": WhyMoeManimCommand}
+RENDERERS = {"intro": IntroManimCommand, "architecture": ArchitectureManimCommand,
+             "how-it-works": HowItWorksManimCommand, "inference": InferenceManimCommand,
+             "model-diagram": ModelDiagramManimCommand, "why-moe": WhyMoeManimCommand,
+             "conclusion": ConclusionManimCommand}
 # Each training video is told from its own run's record.
-TRAINING = {"training-moe": MOE_RUN, "training-moe-noaux": TrainingConfig(aux_weight=0.0).run_name}
+TRAINING = {"training-moe": MOE_RUN, "training-moe-noaux": NOAUX_RUN}
 VIDEOS = (*SCRIPTS, *TRAINING)
 
 

@@ -90,4 +90,5 @@ class TrainingConfig:
 
 
 MOE_RUN = TrainingConfig().run_name                           # "moe": the model the videos draw
+NOAUX_RUN = TrainingConfig(aux_weight=0.0).run_name           # "moe_noaux": no load balancing
 DENSE_RUN = TrainingConfig(experts=1, no_video=True).run_name  # "dense": the one-expert model

@@ -10,6 +10,7 @@ from moe_spam.narration.scripts.architecture import ArchitectureNarration
 from moe_spam.narration.scripts.how_it_works import HowItWorksNarration
 from moe_spam.narration.scripts.inference import InferenceNarration
 from moe_spam.narration.scripts.model_diagram import ModelDiagramNarration
+from moe_spam.narration.scripts.series import ConclusionNarration, IntroNarration
 from moe_spam.narration.scripts.why_moe import WhyMoeNarration
 from moe_spam.narration.timeline import Timeline
 from moe_spam.viz.architecture.script import BEATS as ARCHITECTURE_BEATS
@@ -36,11 +37,15 @@ def architecture_picks():
 @pytest.fixture
 def scripts(measured):
     """Every narration, built from the same test inputs as its video's tests."""
-    return {"architecture": ArchitectureNarration(architecture_picks()),
+    from test_series import conclusion_story, intro_story  # it imports MISREAD from here
+
+    return {"intro": IntroNarration(intro_story()),
+            "architecture": ArchitectureNarration(architecture_picks()),
             "how-it-works": HowItWorksNarration(*how_story()),
             "inference": InferenceNarration(tiny_trace(), measured, 32),
             "model-diagram": ModelDiagramNarration(*diagram_story()),
-            "why-moe": WhyMoeNarration(why_story())}
+            "why-moe": WhyMoeNarration(why_story()),
+            "conclusion": ConclusionNarration(conclusion_story())}
 
 
 def text_of(script):

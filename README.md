@@ -517,6 +517,8 @@ moe-spam inference-manim                #   the same beats, words and numbers, m
 moe-spam how-it-works-manim             #   (needs: pip install -e ".[manim]")
 moe-spam model-diagram-manim
 moe-spam why-moe-manim
+moe-spam intro-manim                    # the series' introduction and conclusion, Manim only
+moe-spam conclusion-manim               #   (need the moe, moe_noaux, dense and baseline runs)
 moe-spam model-diagram-video            # video 5: the architecture diagram, animated
 moe-spam why-moe-video                  # video 6: from one dense FFN to experts
 moe-spam balancing-video                # video 7: needs the 10 seed runs below
@@ -569,9 +571,10 @@ and `--no-video` (only draw the frames).
 
 #### Narrating the videos
 
-`moe-spam narrate <video>` voices one of the five Manim videos (`architecture`, `inference`,
-`how-it-works`, `model-diagram`, `why-moe`), one of the two training videos (`training-moe`,
-`training-moe-noaux`), or `all` of them, with [ElevenLabs](https://elevenlabs.io)
+`moe-spam narrate <video>` voices one of the seven Manim videos (`intro`, `architecture`,
+`inference`, `how-it-works`, `model-diagram`, `why-moe`, `conclusion`), one of the two
+training videos (`training-moe`, `training-moe-noaux`), or `all` of them, with
+[ElevenLabs](https://elevenlabs.io)
 text-to-speech, and writes a copy with sound next to the video, named `<video>_narrated.mp4`.
 The silent video is left as it is, and its timing is not changed: each line starts on its
 scene's first frame and must end before the next line, or nothing is written and the command
@@ -733,6 +736,8 @@ src/moe_spam/
                           equations, the routing drawings and charts, video
     architecture_manim/, inference_manim/, model_diagram_manim/, why_moe_manim/
                           videos 1, 4, 5 and 6 drawn with Manim, beside their matplotlib versions
+    series/               the series' introduction and conclusion (Manim only): their script,
+                          the numbers they quote, the drawings of each scene, the two videos
     manim_kit/            drawing with Manim in the project's look: matplotlib's text as
                           shapes, laid out as on the frames; the canvas layout, marks, scene
                           changes, and the beat-by-beat stage

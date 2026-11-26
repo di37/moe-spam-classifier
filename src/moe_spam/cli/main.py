@@ -10,6 +10,7 @@ from moe_spam.cli.lesson_commands import (
     WhyMoeVideoCommand,
 )
 from moe_spam.cli.narration_commands import NarrateCommand
+from moe_spam.cli.series_commands import ConclusionManimCommand, IntroManimCommand
 from moe_spam.cli.training_commands import BaselinesCommand, BenchmarkCommand, TrainCommand
 from moe_spam.cli.video_commands import (
     ArchitectureManimCommand,
@@ -29,7 +30,7 @@ COMMANDS = (TrainCommand(), BaselinesCommand(), BenchmarkCommand(), Architecture
             WhyMoeVideoCommand(), BalancingVideoCommand(), ExercisesVideoCommand(),
             EncodeVideoCommand(), ArchitectureManimCommand(), InferenceManimCommand(),
             HowItWorksManimCommand(), ModelDiagramManimCommand(), WhyMoeManimCommand(),
-            NarrateCommand())
+            IntroManimCommand(), ConclusionManimCommand(), NarrateCommand())
 
 
 def build_parser():
