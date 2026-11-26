@@ -1,4 +1,4 @@
-"""Speaking lines with the ElevenLabs text-to-speech API, and keeping every clip it returns.
+"""Speaking lines with a text-to-speech API, and keeping every clip it returns.
 
 Each clip is saved under a key made from everything that shapes its sound (voice, model,
 settings, seed and text), so a line is paid for once: change any of those and only the lines
@@ -30,7 +30,7 @@ class Voice:
     """How the lines are spoken.
 
     Attributes:
-        voice_id: The ElevenLabs voice.
+        voice_id: The text-to-speech voice.
         model_id: The text-to-speech model.
         speed: Speaking speed, within ``SPEEDS``.
         stability: How even the delivery is, 0 to 1.
@@ -150,7 +150,7 @@ class ClipCache:
 
     Attributes:
         folder: Where the clips are kept.
-        spent: Characters this cache has sent to the API, which is what ElevenLabs bills.
+        spent: Characters this cache has sent to the API, which is what the service bills.
     """
 
     def __init__(self, folder, client_factory=ElevenLabs.from_environment):

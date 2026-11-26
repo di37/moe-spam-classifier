@@ -32,7 +32,7 @@ class Line:
 
     @property
     def speech(self):
-        """The text as the voice is given it (and as ElevenLabs bills it)."""
+        """The text as the voice is given it (and as the text-to-speech service bills it)."""
         return spoken(self.text)
 
     @property

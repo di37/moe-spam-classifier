@@ -1,4 +1,4 @@
-"""Narration: lines placed on a video's beats, spoken by ElevenLabs, mixed into the video."""
+"""Narration: lines placed on a video's beats, spoken by an AI voice, mixed into the video."""
 
 import io
 import json
@@ -64,7 +64,7 @@ def silent_video(folder, frames, fps=FPS, tail=TAIL):
 
 
 class FakeClient:
-    """Stands in for ElevenLabs: answers every text with a tone ``seconds`` long."""
+    """Stands in for the text-to-speech service: answers every text with a tone ``seconds`` long."""
 
     def __init__(self, seconds=0.5):
         self.seconds = seconds

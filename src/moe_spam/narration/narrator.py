@@ -62,7 +62,7 @@ class Narrator:
         return "\n".join(rows)
 
     def credits(self, characters):
-        """Returns what recording ``characters`` costs in ElevenLabs credits, via the API."""
+        """Returns what recording ``characters`` costs in the service's credits, via the API."""
         rate = 0.5 if any(name in self.voice.model_id for name in HALF_CREDIT_MODELS) else 1
         return characters * rate
 
