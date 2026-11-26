@@ -137,3 +137,9 @@ def test_the_page_wears_the_ir_theme_of_the_other_video_sites(page):
         assert f"{token}: {colour};" in stylesheet, token
     assert "assets/site.css" in page.links
     assert BRAND_LINE in " ".join("".join(page.text).split())
+
+
+@pytest.mark.parametrize("tool", ["ElevenLabs", "Manim"])
+def test_the_site_does_not_credit_the_tools_behind_the_videos(tool):
+    for path in (SITE / "index.html", SITE / "assets" / "site.js", SITE / "assets" / "site.css"):
+        assert tool.lower() not in path.read_text(encoding="utf-8").lower(), path.name
