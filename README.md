@@ -769,8 +769,8 @@ tests/                    pytest suite
 results/                  run records written by the commands
 media/                    the videos and GIFs
 docs/                     the GitHub Pages site: the series on YouTube, played in place
-youtube/                  the YouTube drafts: titles, descriptions, chapters, tags and, in
-                          thumbnails/, one 1280x720 thumbnail per video
+youtube/                  YouTube drafts and thumbnails (`moe-spam thumbnails` writes them);
+                          kept out of the repository
 audio/                    recorded narration lines (one file per line and voice)
 frames/                   per-frame images (generated)
 checkpoints/              trained models (generated)

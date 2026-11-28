@@ -11,3 +11,6 @@ __pycache__/
 venv/
 .ruff_cache/
 *.egg-info/
+
+# The YouTube drafts and thumbnails are kept on this computer only, not in the repository.
+youtube/
