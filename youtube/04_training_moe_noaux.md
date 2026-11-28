@@ -50,4 +50,4 @@ mixture of experts, MoE, expert collapse, load balancing, without load balancing
 
 ## Thumbnail
 
-"Expert collapse: 80%": layer 2's load bars, one expert towering over the other two.
+`thumbnails/04_training_moe_noaux.jpg` (1280×720, drawn by `moe-spam thumbnails`): "Expert collapse: 80%", the same training, without load balancing, under its pill "PART 4 OF 7".

@@ -530,6 +530,7 @@ moe-spam exercises-video                # video 8: needs the sweep runs below
 moe-spam benchmark                      # only the layer timings, into results/
 moe-spam narrate all --dry-run          # every video's spoken lines, timing and cost
 moe-spam narrate all                    # voice them (needs a text-to-speech API key, see below)
+moe-spam thumbnails                     # the YouTube thumbnails, from frames of the videos
 ```
 
 A run with a video takes about 170 seconds on an Apple M4 Max: about 65 s training and
@@ -743,6 +744,8 @@ src/moe_spam/
                           videos 1, 4, 5 and 6 drawn with Manim, beside their matplotlib versions
     series/               the series' introduction and conclusion (Manim only): their script,
                           the numbers they quote, the drawings of each scene, the two videos
+    thumbnails/           the YouTube thumbnails: a frame's crop, picked by beat, under a
+                          navy band with the part, the title and a subline
     manim_kit/            drawing with Manim in the project's look: matplotlib's text as
                           shapes, laid out as on the frames; the canvas layout, marks, scene
                           changes, and the beat-by-beat stage
@@ -766,7 +769,8 @@ tests/                    pytest suite
 results/                  run records written by the commands
 media/                    the videos and GIFs
 docs/                     the GitHub Pages site: the series on YouTube, played in place
-youtube/                  the YouTube drafts: titles, descriptions, chapters and tags
+youtube/                  the YouTube drafts: titles, descriptions, chapters, tags and, in
+                          thumbnails/, one 1280x720 thumbnail per video
 audio/                    recorded narration lines (one file per line and voice)
 frames/                   per-frame images (generated)
 checkpoints/              trained models (generated)

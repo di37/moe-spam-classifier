@@ -50,4 +50,4 @@ mixture of experts, MoE, why mixture of experts, mixture of experts explained, s
 
 ## Thumbnail
 
-"More capacity, same compute": the FFN growing 3× wide, then splitting into 3 experts.
+`thumbnails/06_why_moe.jpg` (1280×720, drawn by `moe-spam thumbnails`): "More capacity, same compute", why split a feed-forward layer into experts, under its pill "PART 6 OF 7".

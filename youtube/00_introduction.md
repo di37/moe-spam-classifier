@@ -48,6 +48,6 @@ mixture of experts, MoE, mixture of experts explained, mixture of experts from s
 
 ## Thumbnail
 
-"MoE from scratch": the title card, with the three expert badges.
+`thumbnails/00_introduction.jpg` (1280×720, drawn by `moe-spam thumbnails`): "MoE from scratch", a tiny BERT with 3 experts, really trained, under its pill "INTRODUCTION".
 
 Put it first in the playlist, before Part 1.

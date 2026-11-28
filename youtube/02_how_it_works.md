@@ -50,4 +50,4 @@ mixture of experts, MoE, MoE routing, router, gating network, softmax, argmax, t
 
 ## Thumbnail
 
-"Softmax → 1 expert": the three routing equations, the chosen expert lit up.
+`thumbnails/02_how_it_works.jpg` (1280×720, drawn by `moe-spam thumbnails`): "Softmax → 1 expert", the router's math, with one token's real numbers, under its pill "PART 2 OF 7".

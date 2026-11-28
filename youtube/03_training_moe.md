@@ -52,4 +52,4 @@ mixture of experts, MoE, MoE training, load balancing, load balancing loss, auxi
 
 ## Thumbnail
 
-"Balanced experts": the routing triangle at step 800, the dots spread near the centre.
+`thumbnails/03_training_moe.jpg` (1280×720, drawn by `moe-spam thumbnails`): "Balanced experts", 800 real training steps, with load balancing, under its pill "PART 3 OF 7".

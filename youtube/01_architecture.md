@@ -50,4 +50,4 @@ mixture of experts, MoE, mixture of experts explained, how mixture of experts wo
 
 ## Thumbnail
 
-"How MoE reads a message": the model map, with one token flying to its expert.
+`thumbnails/01_architecture.jpg` (1280×720, drawn by `moe-spam thumbnails`): "How MoE reads a message", every token goes to just one of 3 experts, under its pill "PART 1 OF 7".

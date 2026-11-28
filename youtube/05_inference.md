@@ -51,4 +51,4 @@ mixture of experts, MoE, MoE inference, inference speed, latency, throughput, sp
 
 ## Thumbnail
 
-"Faster? Measured.": the three lanes, the MoE lane's counter at a third of the wide one.
+`thumbnails/05_inference.jpg` (1280×720, drawn by `moe-spam thumbnails`): "Faster? Measured.", MoE inference: the work counted, then timed, under its pill "PART 5 OF 7".

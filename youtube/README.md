@@ -27,6 +27,10 @@ thumbnail line. Each description is complete on its own, ready to paste into You
   and each at least 10 seconds long (the last one too), so short scenes are merged.
 - **Links:** after uploading, replace each `[link]` with the part's URL; YouTube does not
   allow angle brackets in descriptions, so none are used.
+- **Thumbnails:** `thumbnails/`, one 1280×720 JPEG per video, under 2 MB, numbered and
+  labelled in the playlist's live order (Part 6 is "Why MoE", Part 7 the diagram).
+  `moe-spam thumbnails` draws them again from the rendered videos. Upload each on its
+  video's Details page, under Thumbnail.
 - **End screen:** a "next part" element works (every video is over 25 seconds), but it covers
   the last 5 to 20 seconds, where each video shows its takeaway; 5 seconds is the gentlest.
 - **Captions:** YouTube's automatic captions will likely mishear "C-L-S" (the `[CLS]` token).

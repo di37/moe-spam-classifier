@@ -50,4 +50,4 @@ mixture of experts, MoE, LLM architecture, architecture diagram, transformer arc
 
 ## Thumbnail
 
-"444K params, 70% used": the stack diagram with its 2× block and the MoE layer zoomed in.
+`thumbnails/07_model_diagram.jpg` (1280×720, drawn by `moe-spam thumbnails`): "444K params, 70% used", the whole model as an architecture diagram, under its pill "PART 7 OF 7".

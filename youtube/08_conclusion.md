@@ -40,6 +40,6 @@ mixture of experts, MoE, what we learned, conclusion, summary, load balancing, e
 
 ## Thumbnail
 
-"What we learned": the three expert badges under "Thank you for watching".
+`thumbnails/08_conclusion.jpg` (1280×720, drawn by `moe-spam thumbnails`): "What we learned", routing, balancing and compute, in real numbers, under its pill "CONCLUSION".
 
 Put it last in the playlist, after Part 7.
